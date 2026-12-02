@@ -1,4 +1,5 @@
 import Environment
+import File_System
 import Linter
 import Process
 import Testing
@@ -325,15 +326,28 @@ import Testing
             return Executable.run(runner, arguments: arguments, environment: Executable.environment(bundle: bundle))
         }
 
-        private var alphaProfile: Swift.String {
-            Executable.fixture("bundle-channel-profiles/alpha.json")
-        }
+        /// The profile the populated runner reads with `--profile`, written once to a temporary file.
+        private static let alphaProfilePath: Swift.String? = {
+            let json = #"{"schema":2,"revision":"fixture","bundle":"alpha","applicability":[],"rules":["bundle fixture alpha"]}"# + "\n"
+            do {
+                let path = try File.Path.Temporary.deterministic(
+                    prefix: "lint-bundle-channel-profile-",
+                    key: "alpha",
+                    suffix: ".json"
+                )
+                try File(path).write.atomic(json)
+                return path.string
+            } catch {
+                Issue.record("alpha profile fixture write failed: \(error)")
+                return nil
+            }
+        }()
 
         @Test
         func `A valid profile for another bundle than the requested one exits nonzero before linting`() {
-            guard
+            guard let profile = Self.alphaProfilePath,
                 let output = runPopulated(
-                    ["--profile", alphaProfile, Executable.fixture("report-format-direct")],
+                    ["--profile", profile, Executable.fixture("report-format-direct")],
                     bundle: "gamma"
                 )
             else { return }
@@ -344,9 +358,9 @@ import Testing
 
         @Test
         func `A profile for the requested bundle lints with exactly that bundle`() {
-            guard
+            guard let profile = Self.alphaProfilePath,
                 let output = runPopulated(
-                    ["--profile", alphaProfile, Executable.fixture("report-format-direct")],
+                    ["--profile", profile, Executable.fixture("report-format-direct")],
                     bundle: "alpha"
                 )
             else { return }
@@ -357,9 +371,9 @@ import Testing
 
         @Test
         func `An unbound profile run reports the bundle it selected`() {
-            guard
+            guard let profile = Self.alphaProfilePath,
                 let output = runPopulated(
-                    ["--profile", alphaProfile, Executable.fixture("report-format-direct")],
+                    ["--profile", profile, Executable.fixture("report-format-direct")],
                     bundle: nil
                 )
             else { return }
@@ -369,9 +383,9 @@ import Testing
 
         @Test
         func `An unknown leading option exits nonzero before linting`() {
-            guard
+            guard let profile = Self.alphaProfilePath,
                 let output = runPopulated(
-                    ["--profile-check", alphaProfile],
+                    ["--profile-check", profile],
                     bundle: "gamma"
                 )
             else { return }
