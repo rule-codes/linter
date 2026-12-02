@@ -118,20 +118,20 @@ extension Lint.Driver {
         }
         return [
             Manifest::Manifest.Dependency(
-                path: Lint.Driver.Manifest.checkout("swift-json", beside: linter),
-                name: "swift-json",
+                path: Lint.Driver.Manifest.checkout("json", beside: linter),
+                name: "json",
                 product: "JSON",
                 imports: ["JSON"]
             ),
             Manifest::Manifest.Dependency(
-                path: Lint.Driver.Manifest.checkout("swift-file-system", beside: linter),
-                name: "swift-file-system",
+                path: Lint.Driver.Manifest.checkout("file-system", beside: linter),
+                name: "file-system",
                 product: "File System",
                 imports: ["File_System"]
             ),
             Manifest::Manifest.Dependency(
                 path: linter,
-                name: "swift-linter",
+                name: "linter",
                 product: "Linter",
                 imports: ["Linter"]
             ),

@@ -205,7 +205,7 @@ extension `Lint.File.Single Tests`.Test.Eval.Unit {
     @Test
     func `Without a linter path the eval manifest depends on the published engine`() throws {
         let linter = try Lint.File.Single.Eval.linterDependency(path: nil)
-        #expect(linter.name == "swift-linter")
+        #expect(linter.name == "linter")
         #expect(linter.products == ["Linter"])
         #expect(linter.source != .path(Self.root()))
     }
@@ -231,7 +231,7 @@ extension `Lint.File.Single Tests`.Test.Eval.Unit {
                     .executableTarget(
                       name: "Lint Runner",
                       dependencies: [
-                        .product(name: "Linter", package: "swift-linter")
+                        .product(name: "Linter", package: "linter")
                       ]
                     )
                   ],

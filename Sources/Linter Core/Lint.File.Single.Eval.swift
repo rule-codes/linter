@@ -122,7 +122,7 @@ extension Lint.File.Single.Eval {
 
     internal static func pathIdentity(_ rawPath: Swift.String) -> Swift.String {
         rawPath.split(whereSeparator: { $0 == "/" || $0 == "\\" }).last.map(Swift.String.init)
-            ?? "swift-linter"
+            ?? "linter"
     }
 
     internal static func configuration(
@@ -187,7 +187,7 @@ extension Lint.File.Single.Eval {
             Environment.read("SWIFT_LINTER_BRANCH") ?? Self.engineDependencyBranch
         return Package.Dependency(
             source: .url(Self.engineDependencyURL, branch: branch),
-            name: "swift-linter",
+            name: "linter",
             products: ["Linter"]
         )
     }
@@ -208,14 +208,14 @@ extension Lint.File.Single.Eval {
         }
         let parentDependencies: [Manifest.Dependency] = [
             Manifest.Dependency(
-                path: Lint.Driver.Manifest.checkout("swift-json", beside: linter),
-                name: "swift-json",
+                path: Lint.Driver.Manifest.checkout("json", beside: linter),
+                name: "json",
                 product: "JSON",
                 imports: ["JSON"]
             ),
             Manifest.Dependency(
-                path: Lint.Driver.Manifest.checkout("swift-file-system", beside: linter),
-                name: "swift-file-system",
+                path: Lint.Driver.Manifest.checkout("file-system", beside: linter),
+                name: "file-system",
                 product: "File System",
                 imports: ["File_System"]
             ),
