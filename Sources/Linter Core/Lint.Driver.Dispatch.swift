@@ -1,6 +1,5 @@
 internal import Environment
 public import File_System
-internal import Manifest_Resolver
 
 extension Lint.Driver {
 
@@ -16,7 +15,7 @@ extension Lint.Driver.Dispatch {
     ) -> Swift.Int32? {
 
         let rootString: Swift.String = consumerPackageRoot.string
-        guard Manifest_Resolver::Manifest.NestedPackage.detect(at: rootString) else {
+        guard Lint.Driver.Nested.detect(at: rootString) else {
             return nil
         }
         if let executable: Swift.String = Prebuilt.executable() {
@@ -31,8 +30,8 @@ extension Lint.Driver.Dispatch {
                 return 1
             }
         }
-        do throws(Manifest_Resolver::Manifest.NestedPackage.Error) {
-            return try Manifest_Resolver::Manifest.NestedPackage.dispatch(
+        do throws(Lint.Driver.Nested.Error) {
+            return try Lint.Driver.Nested.dispatch(
                 at: rootString,
                 arguments: arguments,
                 executable: "Lint Runner"

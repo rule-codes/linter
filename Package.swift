@@ -79,7 +79,9 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/path", branch: "main"),
         .package(url: "https://github.com/rule-codes/json", branch: "main"),
         .package(url: "https://github.com/rule-codes/kernel", branch: "main"),
-        .package(url: "https://github.com/rule-codes/manifests", branch: "main"),
+        .package(url: "https://github.com/rule-codes/manifest-loader", branch: "main"),
+        .package(url: "https://github.com/rule-codes/manifest-resolver", branch: "main"),
+        .package(url: "https://github.com/rule-codes/manifest-executable", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/package-manager",
             branch: "main"
@@ -153,9 +155,9 @@ let package = Package(
                 .product(name: "Environment", package: "environment"),
                 .product(name: "File System", package: "file-system"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "Manifest Executable", package: "manifests"),
-                .product(name: "Manifest Loader", package: "manifests"),
-                .product(name: "Manifest Resolver", package: "manifests"),
+                .product(name: "Manifest Executable", package: "manifest-executable"),
+                .product(name: "Manifest Loader", package: "manifest-loader"),
+                .product(name: "Manifest Resolver", package: "manifest-resolver"),
                 .product(name: "Package Manager", package: "package-manager"),
                 .product(name: "Process", package: "process"),
                 .product(name: "SPM Standard", package: "spm-standard"),
@@ -252,7 +254,7 @@ let package = Package(
                 .product(name: "File System", package: "file-system"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "Process", package: "process"),
-                .product(name: "Manifest Executable", package: "manifests"),
+                .product(name: "Manifest Executable", package: "manifest-executable"),
                 .product(name: "SPM Standard", package: "spm-standard"),
                 .product(name: "URI Standard", package: "uri-standard"),
             ]
