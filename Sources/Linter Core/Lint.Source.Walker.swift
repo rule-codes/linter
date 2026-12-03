@@ -58,6 +58,16 @@ extension Lint.Source.Walker {
         return results.sorted(by: { $0.underlying < $1.underlying })
     }
 
+    /// Whether a file says, in the comments it begins with, that a program writes it
+    /// (`// swift-format-ignore-file`): the formatter leaves it alone, and so does the lint.
+    internal static func isGenerated(_ tree: SourceFileSyntax) -> Swift.Bool {
+        guard let first = tree.firstToken(viewMode: .sourceAccurate) else { return false }
+        return first.leadingTrivia.contains { piece in
+            if case .lineComment(let text) = piece { return text == "// swift-format-ignore-file" }
+            return false
+        }
+    }
+
     public static let documentation: [Glob.Pattern] = ["**/*.md"]
 
     public static func packages(under root: File.Path) -> Swift.Set<Swift.String> {

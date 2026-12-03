@@ -44,6 +44,7 @@ extension Lint.Run {
                     types: types,
                     index: index
                 )
+                if Lint.Source.Walker.isGenerated(parsed.tree) { continue }
                 let filePath = try Self.resolve(root: root, relativePath: sourcePath)
                 files.append(filePath)
                 let suppression = Lint.Suppression.scan(

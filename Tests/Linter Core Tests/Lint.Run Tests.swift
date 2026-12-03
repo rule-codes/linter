@@ -253,3 +253,22 @@ extension `Lint.Run Tests`.Test.Unit {
         #expect(Lint.Run.license(at: root) == .absent)
     }
 }
+
+extension `Lint.Run Tests`.Test.`Brand Pre-Pass` {
+    @Test
+    func `a generated file is not linted`() throws(Lint.Run.Error) {
+        let root: File.Path
+        do throws(Path::Path.Error) {
+            root = try Self.fixtureRoot("generated-file-fixture")
+        } catch {
+            Issue.record("fixture root unavailable: \(error)")
+            return
+        }
+        let configuration = Lint.Configuration {
+            .enable(.`test fixture`)
+        }
+        let outcome = try Lint.Run.run(paths: [root], capturing: .all, configuration: configuration)
+        #expect(outcome.findings.count == 1)
+        #expect(outcome.files.count == 1)
+    }
+}
