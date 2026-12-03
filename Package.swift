@@ -72,7 +72,8 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/iso-9945", branch: "main"),
         .package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main"),
-        .package(url: "https://github.com/rule-codes/uri-standard", branch: "main"),
+        .package(url: "https://github.com/rule-codes/uri", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/environment", branch: "main"),
         .package(url: "https://github.com/rule-codes/file-system", branch: "main", traits: ["Glob"]),
         .package(url: "https://github.com/rule-codes/path", branch: "main"),
@@ -160,7 +161,7 @@ let package = Package(
                 .product(name: "Package Manager", package: "package-manager"),
                 .product(name: "Process", package: "process"),
                 .product(name: "Package Manager Model", package: "package-manager"),
-                .product(name: "URI Standard", package: "uri-standard"),
+                .product(name: "URI", package: "uri"),
                 .product(name: "Version", package: "version"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftParser", package: "swift-syntax"),
@@ -184,7 +185,7 @@ let package = Package(
                     package: "standard-library-extensions"
                 ),
                 .product(name: "Terminal", package: "terminal"),
-                .product(name: "URI Standard Library Integration", package: "uri-standard"),
+                .product(name: "RFC 3986 Standard Library Integration", package: "ietf-rfc-3986"),
                 .product(
                     name: "Version",
                     package: "version"
@@ -255,7 +256,7 @@ let package = Package(
                 .product(name: "Process", package: "process"),
                 .product(name: "Manifest Executable", package: "manifest-executable"),
                 .product(name: "Package Manager Model", package: "package-manager"),
-                .product(name: "URI Standard", package: "uri-standard"),
+                .product(name: "URI", package: "uri"),
             ]
         ),
     ],

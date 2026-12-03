@@ -4,7 +4,7 @@ public import Package
 public import Package_Manager_Model
 internal import SwiftParser
 internal import SwiftSyntax
-internal import URI_Standard
+internal import URI
 internal import Version
 
 extension Lint.File.Single {
@@ -168,7 +168,7 @@ extension Lint.File.Single.Extractor {
             derivedName = Self.name(at: pathString, consumerPackageRoot: consumerPackageRoot)
         } else if let urlString: Swift.String = urlArg {
             let url: URI
-            do throws(URIError) {
+            do throws(IETF.RFC.`3986`.Error) {
                 url = try URI(urlString)
             } catch {
                 throw .malformedPackageCall(

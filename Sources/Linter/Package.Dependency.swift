@@ -1,6 +1,6 @@
 public import Package_Manager_Model
-public import URI_Standard
-public import URI_Standard_Library_Integration
+public import URI
+public import RFC_3986_Standard_Library_Integration
 public import Version
 
 extension Package.Dependency {

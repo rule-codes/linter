@@ -6,8 +6,8 @@ internal import Manifest_Resolver
 internal import Package
 internal import Package_Manager_Model
 internal import SwiftSyntax
-internal import URI_Standard
-internal import URI_Standard_Library_Integration
+internal import URI
+internal import RFC_3986_Standard_Library_Integration
 
 extension Lint.File.Single {
 
