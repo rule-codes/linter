@@ -4,8 +4,9 @@ internal import Manifest
 internal import Manifest_Executable
 internal import Manifest_Resolver
 internal import Package
-internal import SPM_Standard
+internal import Package_Manager_Model
 internal import SwiftSyntax
+internal import URI_Standard
 internal import URI_Standard_Library_Integration
 
 extension Lint.File.Single {

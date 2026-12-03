@@ -2,7 +2,7 @@ import Environment
 import File_System
 import Linter
 import Manifest_Executable
-import SPM_Standard
+import Package_Manager_Model
 import Testing
 
 @testable import Linter_Core

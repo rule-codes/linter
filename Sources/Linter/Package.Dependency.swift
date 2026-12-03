@@ -1,4 +1,4 @@
-public import SPM_Standard
+public import Package_Manager_Model
 public import URI_Standard
 public import URI_Standard_Library_Integration
 public import Version
@@ -8,7 +8,7 @@ extension Package.Dependency {
     @inlinable
     public static func package(
         // swift-linter:disable:next raw concept
-        // REASON: a Lint manifest's .package(path:) text, written as a literal, usually relative, and stored as Package.Dependency.Source.path, whose payload SPM_Standard holds as text; Path::Path has no literal without ISO_9945_Kernel_File in every Lint.swift.
+        // REASON: a Lint manifest's .package(path:) text, written as a literal, usually relative, and stored as Package.Dependency.Source.path, whose payload Package_Manager_Model holds as text; Path::Path has no literal without ISO_9945_Kernel_File in every Lint.swift.
         path: Swift.String,
         products: [Product.Name]
     ) -> Package.Dependency {

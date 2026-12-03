@@ -3,7 +3,7 @@ internal import JSON
 public import Lint
 public import Linter_Core
 internal import Process
-public import SPM_Standard
+public import Package_Manager_Model
 internal import Standard_Library_Extensions
 internal import Terminal
 

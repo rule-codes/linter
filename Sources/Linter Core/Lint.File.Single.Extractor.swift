@@ -1,9 +1,10 @@
 internal import Byte
 public import File_System
 public import Package
-public import SPM_Standard
+public import Package_Manager_Model
 internal import SwiftParser
 internal import SwiftSyntax
+internal import URI_Standard
 internal import Version
 
 extension Lint.File.Single {
