@@ -52,7 +52,7 @@ extension Lint.Reporter.SARIF {
                     "tool": [
                         "driver": [
                             "name": "swift-linter",
-                            "informationUri": "https://swift-institute.org",
+                            "informationUri": "https://rule.codes",
                             "rules": [],
                         ]
                     ],

@@ -1,3 +1,3 @@
-// institute shader: Fixture Shader, Fixture.kernels
+// rule shader: Fixture Shader, Fixture.kernels
 // swift-format-ignore-file
 let kernels = ""
