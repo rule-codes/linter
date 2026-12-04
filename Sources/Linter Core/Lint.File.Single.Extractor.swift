@@ -325,7 +325,7 @@ extension Lint.File.Single.Extractor {
     ) throws(Lint.File.Single.Error) -> Version.Semantic {
         var input = ArraySlice([Byte](utf8: literal))
         let version: Version.Semantic
-        do throws(Version.Semantic.ParserError) {
+        do throws(Version.Semantic.Parser.Error) {
             version = try Version.Semantic.parser.parse(&input)
         } catch {
             throw .malformedPackageCall(

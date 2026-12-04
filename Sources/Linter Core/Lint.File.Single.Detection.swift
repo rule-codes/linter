@@ -48,7 +48,7 @@ extension Lint.File.Single.Detection {
                     versionSlice = versionSlice.dropLast()
                 }
                 var input = ArraySlice([Byte](utf8: Swift.String(versionSlice)))
-                do throws(Version.Tools.ParserError) {
+                do throws(Version.Tools.Parser.Error) {
                     let tools = try Version.Tools.parser.parse(&input)
                     return input.isEmpty ? tools : nil
                 } catch {
