@@ -141,7 +141,7 @@ import Testing
             _ executable: Swift.String,
             arguments: [Swift.String],
             environment: [Swift.String: Swift.String],
-            timeout: Duration = .seconds(600)
+            timeout: Swift.Duration = .seconds(600)
         ) -> Process.Output? {
             let configuration = Process.Spawn.Configuration(
                 executable: executable,
