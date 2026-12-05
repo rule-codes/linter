@@ -213,7 +213,7 @@ extension Lint.File.Single.Extractor {
             )
         }
 
-        let products: [Product.Name] = productsRaw.map { Product.Name($0) }
+        let products: [Package.Product.Name] = productsRaw.map { Package.Product.Name($0) }
         return Package.Dependency(
             source: source,
             name: Package.Name(derivedName),

@@ -7,7 +7,7 @@ internal import Package
 internal import Package_Manager_Model
 internal import SwiftSyntax
 internal import URI
-internal import RFC_3986_Standard_Library_Integration
+internal import IETF_RFC_3986
 
 extension Lint.File.Single {
 
@@ -17,7 +17,7 @@ extension Lint.File.Single {
 extension Lint.File.Single.Eval {
 
     private static let engineDependencyURL: URI =
-        "https://github.com/rule-codes/linter"
+        URI(unchecked: "https://github.com/rule-codes/linter")
 
     private static let engineDependencyBranch: Swift.String = "main"
 
@@ -135,10 +135,10 @@ extension Lint.File.Single.Eval {
         environment: [Swift.String: Swift.String]
     ) -> Manifest.Executable.Configuration {
         Manifest.Executable.Configuration(
-            consumerPackageRoot: consumerPackageRoot,
-            consumerSourcePath: consumerLintSwiftPath,
+            root: consumerPackageRoot,
+            source: consumerLintSwiftPath,
             evalRoot: evalRoot,
-            executableName: "Lint Eval",
+            name: "Lint Eval",
             dependencies: dependencies,
             platforms: [".macOS(.v27)"],
             swiftLanguageModes: [".v6"],
@@ -163,7 +163,7 @@ extension Lint.File.Single.Eval {
         ]
         for path in staleStatePaths {
             do throws(File.System.Delete.Error) {
-                try File(path).delete.ifExists()
+                try File(path).delete.existing()
             } catch {
                 throw .materializationFailed(
                     reason: "invalidate stale eval resolution at \(path): \(error)"
@@ -209,13 +209,13 @@ extension Lint.File.Single.Eval {
         }
         let parentDependencies: [Manifest.Dependency] = [
             Manifest.Dependency(
-                path: Lint.Driver.Manifest.checkout("json", beside: linter),
+                path: Lint.Driver.Manifest.checkout(File.Path.Component(unchecked: "json"), beside: linter),
                 name: "json",
                 product: "JSON",
                 imports: ["JSON"]
             ),
             Manifest.Dependency(
-                path: Lint.Driver.Manifest.checkout("file-system", beside: linter),
+                path: Lint.Driver.Manifest.checkout(File.Path.Component(unchecked: "file-system"), beside: linter),
                 name: "file-system",
                 product: "File System",
                 imports: ["File_System"]
@@ -229,9 +229,9 @@ extension Lint.File.Single.Eval {
         ]
         let parentChain: [Lint.Manifest]
         do throws(Manifest.Resolver<Lint.Manifest, Lint.Manifest>.Error) {
-            parentChain = try Manifest.Resolver<Lint.Manifest, Lint.Manifest>.walkParents(
+            parentChain = try Manifest.Resolver<Lint.Manifest, Lint.Manifest>.parents(
                 from: consumerSource,
-                filename: "Lint.swift",
+                filename: File.Path.Component(unchecked: "Lint.swift"),
                 dependencies: parentDependencies
             )
         } catch {

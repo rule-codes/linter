@@ -32,13 +32,13 @@ extension Lint.Driver {
                 throw .resolutionFailed(description: "manifest override \(override) does not exist")
             }
             manifestDirectory = override.parent.map { $0.description } ?? "."
-            manifestFilename = override.components.last ?? "Lint.swift"
+            manifestFilename = override.components.last ?? File.Path.Component(unchecked: "Lint.swift")
         } else {
             guard Self.manifest.path(at: consumerPackageRoot) != nil else {
                 return defaultConfiguration()
             }
             manifestDirectory = consumerPackageRoot.string
-            manifestFilename = "Lint.swift"
+            manifestFilename = File.Path.Component(unchecked: "Lint.swift")
         }
 
         guard let dependencies = manifestDependencies() else {
@@ -118,13 +118,13 @@ extension Lint.Driver {
         }
         return [
             Manifest::Manifest.Dependency(
-                path: Lint.Driver.Manifest.checkout("json", beside: linter),
+                path: Lint.Driver.Manifest.checkout(File.Path.Component(unchecked: "json"), beside: linter),
                 name: "json",
                 product: "JSON",
                 imports: ["JSON"]
             ),
             Manifest::Manifest.Dependency(
-                path: Lint.Driver.Manifest.checkout("file-system", beside: linter),
+                path: Lint.Driver.Manifest.checkout(File.Path.Component(unchecked: "file-system"), beside: linter),
                 name: "file-system",
                 product: "File System",
                 imports: ["File_System"]

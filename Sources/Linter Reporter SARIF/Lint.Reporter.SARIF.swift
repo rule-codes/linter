@@ -39,7 +39,7 @@ extension Lint.Reporter.SARIF {
 
     public static func report(for findings: [Lint.Finding]) -> Swift.String {
         let document = sarifLog(for: findings)
-        return document.serialize(pretty: true)
+        return document.serialize(layout: true ? .indented : .compacted)
     }
 
     fileprivate static func sarifLog(for findings: [Lint.Finding]) -> JSON {
@@ -64,7 +64,7 @@ extension Lint.Reporter.SARIF {
 
     static func result(for finding: Lint.Finding) -> JSON {
         let record = finding.record
-        let pathOrID = record.location.filePath ?? record.location.fileID
+        let pathOrID = record.location.file.path ?? record.location.file.id
         var fields: [(Swift.String, JSON)] = [
             ("ruleId", JSON(stringLiteral: record.identifier)),
             ("level", JSON(stringLiteral: level(for: record.severity))),

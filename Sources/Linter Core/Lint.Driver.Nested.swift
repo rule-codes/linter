@@ -91,7 +91,7 @@ extension Lint.Driver.Nested {
                 )
             }
             do throws(File.System.Delete.Error) {
-                try File(filePath).delete.ifExists()
+                try File(filePath).delete.existing()
             } catch {
                 throw .staleResolutionInvalidationFailed(
                     consumerPackageRoot: consumerPackageRoot,

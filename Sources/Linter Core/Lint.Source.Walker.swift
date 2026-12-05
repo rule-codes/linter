@@ -11,16 +11,25 @@ extension Lint.Source {
 
 extension Lint.Source.Walker {
 
-    public static let included: [Glob.Pattern] = ["**/*.swift"]
+    /// The pattern `text` spells; `text` is a constant of this file, known to parse.
+    private static func pattern(_ text: Swift.String) -> Glob.Pattern {
+        do throws(Glob.Error) {
+            return try Glob.Pattern(text)
+        } catch {
+            preconditionFailure("not a glob pattern: \(text) (\(error))")
+        }
+    }
+
+    public static let included: [Glob.Pattern] = [pattern("**/*.swift")]
 
     public static let excluded: [Glob.Pattern] = [
-        "**/.build/**",
-        "**/.swiftpm/**",
-        "**/.benchmarks/**",
-        "**/DerivedData/**",
-        "**/Carthage/**",
-        "**/Pods/**",
-        "**/*.docc/**",
+        pattern("**/.build/**"),
+        pattern("**/.swiftpm/**"),
+        pattern("**/.benchmarks/**"),
+        pattern("**/DerivedData/**"),
+        pattern("**/Carthage/**"),
+        pattern("**/Pods/**"),
+        pattern("**/*.docc/**"),
     ]
 
     public static func paths(under root: File.Path) -> [Lint.Source.Path] {
@@ -68,13 +77,13 @@ extension Lint.Source.Walker {
         }
     }
 
-    public static let documentation: [Glob.Pattern] = ["**/*.md"]
+    public static let documentation: [Glob.Pattern] = [pattern("**/*.md")]
 
     public static func packages(under root: File.Path) -> Swift.Set<Swift.String> {
         guard root.components.last?.extension?.string != "swift" else { return [] }
         let files: [File]
         do throws(Glob.Error) {
-            files = try File.Directory(root).glob.files(include: ["**/Package.swift"], excluding: excluded)
+            files = try File.Directory(root).glob.files(include: [pattern("**/Package.swift")], excluding: excluded)
         } catch {
             return []
         }
@@ -105,7 +114,7 @@ extension Lint.Source.Walker {
         do throws(Glob.Error) {
             files = try File.Directory(root).glob.files(
                 include: documentation,
-                excluding: excluded.filter { $0 != "**/*.docc/**" }
+                excluding: excluded.filter { $0.raw != "**/*.docc/**" }
             )
         } catch {
             return []

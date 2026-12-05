@@ -32,8 +32,8 @@ extension Lint.Rule {
             [
                 Diagnostic.Record(
                     location: Source.Location(
-                        fileID: source.file.fileID,
-                        filePath: source.file.filePath,
+                        fileID: source.file.name.id,
+                        filePath: source.file.name.path,
                         line: 1,
                         column: 1
                     ),
@@ -190,7 +190,7 @@ extension `Lint.Source.Walker Tests`.Test.Integration {
         let findings = try Lint.Run.run(paths: [root], configuration: configuration)
 
         #expect(findings.count == 11)
-        let paths = Set(findings.compactMap(\.record.location.filePath))
+        let paths = Set(findings.compactMap(\.record.location.file.path))
         #expect(paths.contains(where: { $0.replacing("\\", with: "/").hasSuffix("/nested-package-fixture/Package.swift") }))
         #expect(paths.contains(where: { $0.replacing("\\", with: "/").hasSuffix("/Sources/Outer/x.swift") }))
         #expect(paths.filter { $0.replacing("\\", with: "/").contains("/Sources/Package/") }.count == 7)

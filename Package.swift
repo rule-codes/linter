@@ -44,7 +44,8 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/rule-codes/glob",
-            branch: "main"
+            branch: "main",
+            traits: ["Parser"]
         ),
         .package(
             url: "https://github.com/rule-codes/lint",
@@ -185,7 +186,7 @@ let package = Package(
                     package: "standard-library-extensions"
                 ),
                 .product(name: "Terminal", package: "terminal"),
-                .product(name: "RFC 3986 Standard Library Integration", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(
                     name: "Version",
                     package: "version"

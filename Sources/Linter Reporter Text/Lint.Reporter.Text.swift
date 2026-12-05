@@ -80,7 +80,7 @@ extension Lint.Reporter.Text {
     public static func line(for finding: Lint.Finding) -> Swift.String {
         let record = finding.record
         let location = record.location
-        let pathOrID = location.filePath ?? location.fileID
+        let pathOrID = location.file.path ?? location.file.id
         let prefix = "\(pathOrID):\(location.line):\(location.column): "
         let severity = "\(record.severity.wire.token): "
         let body = "\(record.identifier): \(record.message)"

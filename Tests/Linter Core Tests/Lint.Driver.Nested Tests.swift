@@ -14,20 +14,20 @@ extension `Lint.Driver.Nested Tests` {
                 key: key,
                 suffix: ""
             )
-            try? File.System.Delete.delete(at: root, recursive: true)
-            try File.System.Create.Directory.create(at: root, createIntermediates: true)
+            try? File.System.Delete.delete(at: root, contents: true ? .deleted : .kept)
+            try File.System.Create.Directory.create(at: root, intermediates: true ? .created : .required)
             return root
         }
 
         @Test
         func `detect flips from false to true when Lint Package_swift appears`() throws {
             let root = try Self.makeTemporaryRoot(key: "detectFlipsWhenLintPackageAppears")
-            defer { try? File.System.Delete.delete(at: root, recursive: true) }
+            defer { try? File.System.Delete.delete(at: root, contents: true ? .deleted : .kept) }
 
             #expect(Lint.Driver.Nested.detect(at: root.string) == false)
 
             let lintDirectory = root / "Lint"
-            try File.System.Create.Directory.create(at: lintDirectory, createIntermediates: true)
+            try File.System.Create.Directory.create(at: lintDirectory, intermediates: true ? .created : .required)
             try File(lintDirectory / "Package.swift").write.atomic(
                 "// swift-tools-version: 6.4\n"
             )
@@ -38,10 +38,10 @@ extension `Lint.Driver.Nested Tests` {
         @Test
         func `detect returns false for a Lint directory without Package_swift`() throws {
             let root = try Self.makeTemporaryRoot(key: "detectLintDirectoryWithoutPackage")
-            defer { try? File.System.Delete.delete(at: root, recursive: true) }
+            defer { try? File.System.Delete.delete(at: root, contents: true ? .deleted : .kept) }
 
             let lintDirectory = root / "Lint"
-            try File.System.Create.Directory.create(at: lintDirectory, createIntermediates: true)
+            try File.System.Create.Directory.create(at: lintDirectory, intermediates: true ? .created : .required)
             try File(lintDirectory / "README.md").write.atomic("not a manifest\n")
 
             #expect(Lint.Driver.Nested.detect(at: root.string) == false)
@@ -57,10 +57,10 @@ extension `Lint.Driver.Nested Tests` {
         @Test
         func `A stale Package_resolved is removed before dispatch`() throws {
             let root = try Self.makeTemporaryRoot(key: "invalidateRemovesStaleResolvedManifest")
-            defer { try? File.System.Delete.delete(at: root, recursive: true) }
+            defer { try? File.System.Delete.delete(at: root, contents: true ? .deleted : .kept) }
 
             let lintDirectory = root / "Lint"
-            try File.System.Create.Directory.create(at: lintDirectory, createIntermediates: true)
+            try File.System.Create.Directory.create(at: lintDirectory, intermediates: true ? .created : .required)
             let resolvedManifestPath = lintDirectory / "Package.resolved"
             try File(resolvedManifestPath).write.atomic(
                 "{ \"pins\": [ \"stale-revision\" ] }"
@@ -78,11 +78,11 @@ extension `Lint.Driver.Nested Tests` {
         @Test
         func `A stale cached workspace-state is also removed`() throws {
             let root = try Self.makeTemporaryRoot(key: "invalidateRemovesStaleWorkspaceState")
-            defer { try? File.System.Delete.delete(at: root, recursive: true) }
+            defer { try? File.System.Delete.delete(at: root, contents: true ? .deleted : .kept) }
 
             let lintDirectory = root / "Lint"
             let buildDirectory = lintDirectory / ".build"
-            try File.System.Create.Directory.create(at: buildDirectory, createIntermediates: true)
+            try File.System.Create.Directory.create(at: buildDirectory, intermediates: true ? .created : .required)
             let resolvedManifestPath = lintDirectory / "Package.resolved"
             let workspaceStatePath = buildDirectory / "workspace-state.json"
             try File(resolvedManifestPath).write.atomic("{ \"pins\": [ \"stale-revision\" ] }")
@@ -103,11 +103,11 @@ extension `Lint.Driver.Nested Tests` {
         @Test
         func `Invalidation leaves the rest of the build cache untouched`() throws {
             let root = try Self.makeTemporaryRoot(key: "invalidatePreservesObjectCache")
-            defer { try? File.System.Delete.delete(at: root, recursive: true) }
+            defer { try? File.System.Delete.delete(at: root, contents: true ? .deleted : .kept) }
 
             let lintDirectory = root / "Lint"
             let buildDirectory = lintDirectory / ".build"
-            try File.System.Create.Directory.create(at: buildDirectory, createIntermediates: true)
+            try File.System.Create.Directory.create(at: buildDirectory, intermediates: true ? .created : .required)
             try File(lintDirectory / "Package.resolved").write.atomic("{ }")
             try File(buildDirectory / "workspace-state.json").write.atomic("{ }")
             let unrelatedArtifact = buildDirectory / "build.db"
@@ -124,7 +124,7 @@ extension `Lint.Driver.Nested Tests` {
         @Test
         func `First-ever dispatch has no resolution state to remove, and is not an error`() throws {
             let root = try Self.makeTemporaryRoot(key: "invalidateFirstEverDispatch")
-            defer { try? File.System.Delete.delete(at: root, recursive: true) }
+            defer { try? File.System.Delete.delete(at: root, contents: true ? .deleted : .kept) }
 
             let lintDirectory = root / "Lint"
 
@@ -137,11 +137,11 @@ extension `Lint.Driver.Nested Tests` {
         @Test
         func `Invalidation is idempotent across repeated calls`() throws {
             let root = try Self.makeTemporaryRoot(key: "invalidateIsIdempotent")
-            defer { try? File.System.Delete.delete(at: root, recursive: true) }
+            defer { try? File.System.Delete.delete(at: root, contents: true ? .deleted : .kept) }
 
             let lintDirectory = root / "Lint"
             let buildDirectory = lintDirectory / ".build"
-            try File.System.Create.Directory.create(at: buildDirectory, createIntermediates: true)
+            try File.System.Create.Directory.create(at: buildDirectory, intermediates: true ? .created : .required)
             try File(lintDirectory / "Package.resolved").write.atomic("{ }")
             try File(buildDirectory / "workspace-state.json").write.atomic("{ }")
 
@@ -161,11 +161,11 @@ extension `Lint.Driver.Nested Tests` {
         @Test
         func `dispatch clears a stale Package_resolved before spawning`() throws {
             let root = try Self.makeTemporaryRoot(key: "dispatchClearsStalePin")
-            defer { try? File.System.Delete.delete(at: root, recursive: true) }
+            defer { try? File.System.Delete.delete(at: root, contents: true ? .deleted : .kept) }
 
             let lintDirectory = root / "Lint"
             let buildDirectory = lintDirectory / ".build"
-            try File.System.Create.Directory.create(at: buildDirectory, createIntermediates: true)
+            try File.System.Create.Directory.create(at: buildDirectory, intermediates: true ? .created : .required)
             let resolvedManifestPath = lintDirectory / "Package.resolved"
             let workspaceStatePath = buildDirectory / "workspace-state.json"
             try File(resolvedManifestPath).write.atomic("{ \"pins\": [ \"stale-revision\" ] }")

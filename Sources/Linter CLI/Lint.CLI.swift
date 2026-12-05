@@ -1,7 +1,6 @@
 public import ArgumentParser
 import Environment
 import File_System
-import File_System_Core
 import Kernel
 import Linter
 import Linter_Reporter_SARIF
@@ -102,7 +101,7 @@ extension Lint.CLI {
         let result: Swift.String?
         #if !os(Windows)
             do throws(ISO.`9945`.Kernel.Directory.Working.Error) {
-                result = try Kernel.Directory.Working.withCurrentBytes {
+                result = try Kernel.Directory.Working.current {
                     (span: Swift.Span<UInt8>) -> Swift.String in
                     var bytes: [UInt8] = []
                     bytes.reserveCapacity(span.count)

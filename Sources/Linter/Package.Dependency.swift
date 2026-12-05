@@ -1,6 +1,6 @@
 public import Package_Manager_Model
 public import URI
-public import RFC_3986_Standard_Library_Integration
+public import IETF_RFC_3986
 public import Version
 
 extension Package.Dependency {
@@ -10,7 +10,7 @@ extension Package.Dependency {
         // swift-linter:disable:next raw concept
         // REASON: a Lint manifest's .package(path:) text, written as a literal, usually relative, and stored as Package.Dependency.Source.path, whose payload Package_Manager_Model holds as text; Path::Path has no literal without ISO_9945_Kernel_File in every Lint.swift.
         path: Swift.String,
-        products: [Product.Name]
+        products: [Package.Product.Name]
     ) -> Package.Dependency {
         let basename: Swift.String = path.split(separator: "/").last.map(Swift.String.init) ?? path
         return Package.Dependency(
@@ -24,7 +24,7 @@ extension Package.Dependency {
     public static func package(
         url: URI,
         _ range: Swift.Range<Version.Semantic>,
-        products: [Product.Name]
+        products: [Package.Product.Name]
     ) -> Package.Dependency {
         var name: Swift.String = url.value.split(separator: "/").last.map(Swift.String.init) ?? url.value
         if name.hasSuffix(".git") {
@@ -42,7 +42,7 @@ extension Package.Dependency {
     public static func package(
         url: URI,
         from version: Version.Semantic,
-        products: [Product.Name]
+        products: [Package.Product.Name]
     ) -> Package.Dependency {
         var name: Swift.String = url.value.split(separator: "/").last.map(Swift.String.init) ?? url.value
         if name.hasSuffix(".git") {
@@ -59,7 +59,7 @@ extension Package.Dependency {
     public static func package(
         url: URI,
         branch: Swift.String,
-        products: [Product.Name]
+        products: [Package.Product.Name]
     ) -> Package.Dependency {
         var name: Swift.String = url.value.split(separator: "/").last.map(Swift.String.init) ?? url.value
         if name.hasSuffix(".git") {

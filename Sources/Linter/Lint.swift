@@ -68,7 +68,7 @@ extension Lint {
                 ("structuredResultSchema", 2),
                 ("bundles", .array(inventories)),
             ])
-            Swift.print(document.serialize(pretty: false))
+            Swift.print(document.serialize(layout: false ? .indented : .compacted))
         case .profile(let path, let paths):
             let profile: Lint.Profile
             do throws(Lint.Profile.Error) {

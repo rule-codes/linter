@@ -183,7 +183,7 @@ extension `Lint.File.Single Tests`.Test.Eval.Unit {
             arguments: [consumer.string],
             environment: [:]
         )
-        #expect(configuration.executableName == "Lint Eval")
+        #expect(configuration.name == "Lint Eval")
         #expect(configuration.dependencies.count == 1)
         #expect(configuration.dependencies.first?.source == .path(root))
         #expect(configuration.dependencies.first?.name == Package.Name(Lint.File.Single.Eval.pathIdentity(root)))

@@ -61,7 +61,7 @@ extension Lint.File.Single.Channel {
         } catch {
             throw .writeFailed(variable: variable, description: "compose manifest path: \(error)")
         }
-        let json: Swift.String = Lint.Manifest.serialize(manifest).jsonString()
+        let json: Swift.String = Lint.Manifest.serialize(manifest).json.serialize()
         do throws(File.System.Write.Atomic.Error) {
             try File(target).write.atomic(json)
         } catch {
@@ -73,7 +73,7 @@ extension Lint.File.Single.Channel {
     internal static func discard(_ path: File.Path?, nonce: Swift.String) {
         guard let path, !nonce.isEmpty else { return }
         do throws(File.System.Delete.Error) {
-            try File(path).delete.ifExists()
+            try File(path).delete.existing()
         } catch {
             return
         }

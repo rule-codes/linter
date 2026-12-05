@@ -10,7 +10,7 @@ extension Lint.Reporter {
 extension Lint.Reporter.Structured {
 
     public static func report(for outcome: Lint.Run.Outcome) -> Swift.String {
-        document(for: outcome).serialize(pretty: false)
+        document(for: outcome).serialize(layout: false ? .indented : .compacted)
     }
 }
 
@@ -110,11 +110,11 @@ extension Lint.Reporter.Structured {
             ("rule", JSON(stringLiteral: record.identifier)),
             ("severity", JSON(stringLiteral: record.severity.wire.token)),
             ("message", JSON(stringLiteral: record.message)),
-            ("fileID", JSON(stringLiteral: record.location.fileID)),
+            ("fileID", JSON(stringLiteral: record.location.file.id)),
             ("line", JSON(integerLiteral: Int(record.location.line.underlying))),
             ("column", JSON(integerLiteral: Int(bitPattern: record.location.column))),
         ]
-        if let path = record.location.filePath {
+        if let path = record.location.file.path {
             fields.append(("filePath", JSON(stringLiteral: path)))
         }
         if let visibility = finding.visibility {

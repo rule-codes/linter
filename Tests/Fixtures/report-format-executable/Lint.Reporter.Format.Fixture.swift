@@ -16,8 +16,8 @@ extension Lint.Rule {
             [
                 Diagnostic.Record(
                     location: Source.Location(
-                        fileID: source.file.fileID,
-                        filePath: source.file.filePath,
+                        fileID: source.file.name.id,
+                        filePath: source.file.name.path,
                         line: 1,
                         column: 1
                     ),
