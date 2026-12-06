@@ -2,8 +2,8 @@ internal import File_System
 internal import JSON
 public import Lint
 public import Linter_Core
-internal import Process
 public import Package_Manager_Model
+internal import Process
 internal import Standard_Library_Extensions
 internal import Terminal
 
@@ -43,6 +43,7 @@ extension Lint {
                 switch error {
                 case .unknownOption(let option):
                     "unknown option '\(option)'; \(Self.Run.Command.usage)"
+
                 case .usage(let usage): "\(usage); \(Self.Run.Command.usage)"
                 }
             failLoud(message)
@@ -69,6 +70,7 @@ extension Lint {
                 ("bundles", .array(inventories)),
             ])
             Swift.print(document.serialize(layout: false ? .indented : .compacted))
+
         case .profile(let path, let paths):
             let profile: Lint.Profile
             do throws(Lint.Profile.Error) {
@@ -99,6 +101,7 @@ extension Lint {
                 failLoud("profile: \(error)")
             }
             run(configuration: Self.Configuration { selected }, paths: paths)
+
         case .lint:
             let read: Lint.Rule.Bundle.Baked?
             do throws(Lint.Rule.Bundle.Baked.Channel.Error) {
@@ -172,6 +175,7 @@ extension Lint {
                     text: Self.Reporter.Structured.report(for: outcome) + "\n",
                     to: Terminal.Stream.stdout.write
                 )
+
             case .text, .sarif:
                 format.emit(findings: outcome.findings, to: Terminal.Stream.stdout.write)
             }

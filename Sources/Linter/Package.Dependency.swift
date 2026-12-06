@@ -1,6 +1,6 @@
+public import IETF_RFC_3986
 public import Package_Manager_Model
 public import URI
-public import IETF_RFC_3986
 public import Version
 
 extension Package.Dependency {

@@ -66,6 +66,7 @@ extension Lint.File.Single {
             switch candidate {
             case .evalFallback:
                 classification = candidate
+
             case .fastPathStandardBundle, .fastPathStandardBundleExcluding:
                 let baked: Swift.Set<Lint.Rule.Bundle.Baked> = try Runner.inventory(binary: runnerBinary)
                 classification = Self.Classifier.classify(source: source, parsed: parsed, baked: baked)

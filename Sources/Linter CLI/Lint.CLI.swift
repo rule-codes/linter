@@ -239,6 +239,7 @@ extension Lint.CLI {
                 text: Lint.Reporter.Structured.report(for: outcome) + "\n",
                 to: Terminal.Stream.stdout.write
             )
+
         case .text, .sarif:
             emit(outcome.findings)
         }

@@ -25,11 +25,13 @@ extension Lint.Run.Command {
                 throw .usage("--inventory takes no further arguments")
             }
             return .inventory
+
         case "--profile":
             guard arguments.count >= 3 else {
                 throw .usage("profile invocation requires --profile <profile.json> <path> ...")
             }
             return .profile(path: arguments[1], paths: [Swift.String](arguments.dropFirst(2)))
+
         default:
             throw .unknownOption(first)
         }

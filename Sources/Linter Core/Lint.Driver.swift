@@ -66,6 +66,7 @@ extension Lint.Driver {
                 Lint.Driver.Error.resolutionFailed(
                     description: "\(manifestFilename) in \(manifestDirectory) failed to load: \(cause)"
                 )
+
             default:
                 Lint.Driver.Error.resolutionFailed(description: "\(error)")
             }

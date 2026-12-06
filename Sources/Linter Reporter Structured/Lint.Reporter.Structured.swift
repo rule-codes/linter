@@ -68,6 +68,7 @@ extension Lint.Reporter.Structured {
         switch evidence.expectation {
         case .clean:
             expectation = ["status": "clean"]
+
         case .findings(let count):
             expectation = JSON.object([
                 ("status", "findings"),
@@ -96,6 +97,7 @@ extension Lint.Reporter.Structured {
         switch coverage {
         case .measured:
             ["status": "measured"]
+
         case .unmeasured(let reason):
             JSON.object([
                 ("status", "unmeasured"),
@@ -135,11 +137,13 @@ extension Lint.Reporter.Structured {
         switch proposal {
         case .unchanged:
             ["status": "unchanged"]
+
         case .refused(let reason):
             JSON.object([
                 ("status", "refused"),
                 ("reason", Self.reason(reason)),
             ])
+
         case .edits(let edits):
             JSON.object([
                 ("status", "edits"),
@@ -156,18 +160,21 @@ extension Lint.Reporter.Structured {
                 ("path", JSON(stringLiteral: path.underlying)),
                 ("contents", JSON(stringLiteral: contents)),
             ])
+
         case .create(let path, let contents):
             JSON.object([
                 ("operation", "create"),
                 ("path", JSON(stringLiteral: path.underlying)),
                 ("contents", JSON(stringLiteral: contents)),
             ])
+
         case .move(let from, let to):
             JSON.object([
                 ("operation", "move"),
                 ("from", JSON(stringLiteral: from.underlying)),
                 ("to", JSON(stringLiteral: to.underlying)),
             ])
+
         case .delete(let path):
             JSON.object([
                 ("operation", "delete"),
@@ -180,18 +187,22 @@ extension Lint.Reporter.Structured {
         switch reason {
         case .missingSemanticContext:
             ["code": "missingSemanticContext"]
+
         case .unsupportedSourceShape(let detail):
             JSON.object([
                 ("code", "unsupportedSourceShape"),
                 ("detail", JSON(stringLiteral: detail)),
             ])
+
         case .repairUnavailable:
             ["code": "repairUnavailable"]
+
         case .ambiguousRepair(let detail):
             JSON.object([
                 ("code", "ambiguousRepair"),
                 ("detail", JSON(stringLiteral: detail)),
             ])
+
         case .other(let code, let detail):
             JSON.object([
                 ("code", JSON(stringLiteral: code)),

@@ -1,5 +1,6 @@
 internal import Environment
 internal import File_System
+internal import IETF_RFC_3986
 internal import Manifest
 internal import Manifest_Executable
 internal import Manifest_Resolver
@@ -7,7 +8,6 @@ internal import Package
 internal import Package_Manager_Model
 internal import SwiftSyntax
 internal import URI
-internal import IETF_RFC_3986
 
 extension Lint.File.Single {
 

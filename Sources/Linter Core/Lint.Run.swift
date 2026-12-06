@@ -124,6 +124,7 @@ extension Lint.Run {
                 switch control.expectation {
                 case .clean:
                     break
+
                 case .findings(let count):
                     guard count > 0 else {
                         throw .invalidControlCatalog("control '\(control.id.underlying)' has invalid count")
