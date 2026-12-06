@@ -72,7 +72,7 @@ let package = Package(
             traits: ["Parser"]
         ),
         .package(url: "https://github.com/rule-codes/iso-9945", branch: "main"),
-        .package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main"),
+        .package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main", traits: ["Terminal"]),
         .package(url: "https://github.com/rule-codes/uri", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/environment", branch: "main"),
@@ -109,7 +109,7 @@ let package = Package(
                     condition: .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux])
                 ),
                 .product(
-                    name: "Windows 32 Kernel Terminal",
+                    name: "Microsoft Windows 32 Kernel Terminal",
                     package: "microsoft-windows-32",
                     condition: .when(platforms: [.windows])
                 ),
@@ -129,7 +129,7 @@ let package = Package(
                     condition: .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux])
                 ),
                 .product(
-                    name: "Windows 32 Kernel Terminal",
+                    name: "Microsoft Windows 32 Kernel Terminal",
                     package: "microsoft-windows-32",
                     condition: .when(platforms: [.windows])
                 ),
@@ -201,12 +201,12 @@ let package = Package(
                 .product(name: "Environment", package: "environment"),
                 .product(name: "Kernel", package: "kernel"),
                 .product(
-                    name: "Windows 32 Kernel Directory",
+                    name: "Microsoft Windows 32 Kernel Directory",
                     package: "microsoft-windows-32",
                     condition: .when(platforms: [.windows])
                 ),
                 .product(
-                    name: "Windows 32 Kernel Terminal",
+                    name: "Microsoft Windows 32 Kernel Terminal",
                     package: "microsoft-windows-32",
                     condition: .when(platforms: [.windows])
                 ),
