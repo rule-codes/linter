@@ -71,7 +71,11 @@ let package = Package(
             branch: "main",
             traits: ["Parser"]
         ),
-        .package(url: "https://github.com/rule-codes/iso-9945", branch: "main"),
+        .package(
+            url: "https://github.com/rule-codes/iso-9945",
+            branch: "main",
+            traits: ["Terminal"]
+        ),
         .package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main", traits: ["Terminal"]),
         .package(url: "https://github.com/rule-codes/uri", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
