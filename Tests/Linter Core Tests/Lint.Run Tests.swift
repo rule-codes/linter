@@ -166,6 +166,30 @@ extension `Lint.Run Tests`.Test.Integration {
     }
 
     @Test
+    func `a file the run does not include is neither linted nor counted`() throws(Lint.Run.Error) {
+
+        let root: File.Path
+        do throws(Path::Path.Error) {
+            root = try Self.fixtureRoot()
+        } catch {
+            Issue.record("fixture root unavailable: \(error)")
+            return
+        }
+        let configuration = Lint.Configuration {
+            .enable(.`test fixture`, paths: .all)
+        }
+        let outcome = try Lint.Run.run(
+            paths: [root],
+            capturing: .all,
+            configuration: configuration,
+            including: { !$0.underlying.hasPrefix("Sources/B/") }
+        )
+        #expect(outcome.findings.count == 1)
+        #expect(outcome.files.count == 1)
+        #expect(outcome.files.first?.description.replacing("\\", with: "/").hasSuffix("/Sources/A/x.swift") == true)
+    }
+
+    @Test
     func `paths .including A yields finding for A only`() throws(Lint.Run.Error) {
 
         let root: File.Path

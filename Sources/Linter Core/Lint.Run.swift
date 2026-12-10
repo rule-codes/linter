@@ -5,7 +5,7 @@ import SwiftSyntax
 
 extension Lint {
 
-    public enum Run {}
+    @frozen public enum Run {}
 }
 
 extension Lint.Run {
@@ -21,7 +21,8 @@ extension Lint.Run {
     public static func run(
         paths: [File.Path],
         capturing capture: Capture,
-        configuration: Lint.Configuration
+        configuration: Lint.Configuration,
+        including: (Lint.Source.Path) -> Swift.Bool = { _ in true }
     ) throws(Error) -> Outcome {
 
         let effective = configuration.rules.effective.entries
@@ -36,7 +37,7 @@ extension Lint.Run {
         let (types, index) = Self.packageFacts(under: paths)
         for root in paths {
             let sourcePaths = Lint.Source.Walker.paths(under: root)
-            for sourcePath in sourcePaths {
+            for sourcePath in sourcePaths where including(sourcePath) {
                 let parsed = try parsedSource(
                     root: root,
                     relativePath: sourcePath,
