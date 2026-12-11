@@ -152,7 +152,7 @@ extension Lint.Reporter.Structured {
         }
     }
 
-    fileprivate static func edit(_ edit: Lint.Rule.Repair.Edit) -> JSON {
+    fileprivate static func edit(_ edit: Lint.Rule.Repair.Edit<Lint.Source.Path, Swift.String>) -> JSON {
         switch edit {
         case .rewrite(let path, let contents):
             JSON.object([
