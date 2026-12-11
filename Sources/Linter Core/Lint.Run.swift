@@ -5,7 +5,7 @@ import SwiftSyntax
 
 extension Lint {
 
-    @frozen public enum Run {}
+    public enum Run {}
 }
 
 extension Lint.Run {

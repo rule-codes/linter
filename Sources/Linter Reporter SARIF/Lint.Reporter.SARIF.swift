@@ -12,7 +12,7 @@ public import Terminal
 
 extension Lint.Reporter {
 
-    @frozen public enum SARIF {}
+    public enum SARIF {}
 }
 
 extension Lint.Reporter.SARIF {

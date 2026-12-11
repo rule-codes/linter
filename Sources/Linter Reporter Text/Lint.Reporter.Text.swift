@@ -10,7 +10,7 @@ public import Terminal
 
 extension Lint.Reporter {
 
-    @frozen public enum Text {}
+    public enum Text {}
 }
 
 extension Lint.Reporter.Text {
