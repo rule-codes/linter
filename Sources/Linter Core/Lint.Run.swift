@@ -32,6 +32,7 @@ extension Lint.Run {
         var files: [File.Path] = []
         var observations: [Observation] = []
         var repairs: [Repair.Proposal] = []
+        var elsewhere: Swift.Set<Swift.String> = []
         let controls = try Self.controls(for: effective)
 
         let (types, index) = Self.packageFacts(under: paths)
@@ -63,7 +64,11 @@ extension Lint.Run {
                             applicability: observation.applicability
                         )
                     )
-                    if !observation.findings.isEmpty {
+                    let here = parsed.file.name.path
+                    for record in observation.findings where (record.location.file.path ?? here) != here {
+                        elsewhere.insert(Self.key(record.location.file.path ?? here, entry.rule.id))
+                    }
+                    if observation.findings.contains(where: { ($0.location.file.path ?? here) == here }) {
                         repairs.append(
                             Repair.Proposal(
                                 file: filePath,
@@ -98,6 +103,7 @@ extension Lint.Run {
                 }
             }
         }
+        Self.attribute(elsewhere, observations: &observations, repairs: &repairs)
         return Outcome(
             findings: findings,
             suppressed: suppressed,
@@ -300,5 +306,33 @@ extension Lint.Run {
             }
         }
         return (names, index)
+    }
+}
+
+extension Lint.Run {
+
+    fileprivate static func key(_ file: Swift.String, _ rule: Lint.Rule.ID) -> Swift.String {
+        file + "\u{0}" + rule.underlying
+    }
+
+    fileprivate static func attribute(
+        _ elsewhere: Swift.Set<Swift.String>,
+        observations: inout [Observation],
+        repairs: inout [Repair.Proposal]
+    ) {
+        guard !elsewhere.isEmpty else { return }
+        let proposed = Swift.Set(repairs.map { key($0.file.string, $0.rule) })
+        observations = observations.map { observation in
+            guard elsewhere.contains(key(observation.file.string, observation.rule)) else { return observation }
+            if !proposed.contains(key(observation.file.string, observation.rule)) {
+                repairs.append(Repair.Proposal(file: observation.file, rule: observation.rule, proposal: .refused(.repairUnavailable)))
+            }
+            return Observation(
+                file: observation.file,
+                rule: observation.rule,
+                coverage: observation.coverage,
+                applicability: .applicable
+            )
+        }
     }
 }
