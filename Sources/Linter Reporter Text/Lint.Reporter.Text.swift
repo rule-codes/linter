@@ -5,12 +5,12 @@ public import Terminal
 #if !os(Windows)
     import ISO_9945_Kernel_Terminal
 #else
-    public import Windows_32_Kernel_Terminal
+    public import Microsoft_Windows_32_Kernel_Terminal
 #endif
 
 extension Lint.Reporter {
 
-    public enum Text {}
+    @frozen public enum Text {}
 }
 
 extension Lint.Reporter.Text {
@@ -104,7 +104,7 @@ extension Lint.Reporter.Text {
             _ bytes: [Swift.UInt8],
             to write: Terminal.Stream.Write
         ) {
-            do throws(Windows.`32`.Kernel.IO.Write.Error) { _ = try write(bytes) } catch {}
+            do throws(Microsoft.Windows.`32`.Kernel.IO.Write.Error) { _ = try write(bytes) } catch {}
         }
     #endif
 }

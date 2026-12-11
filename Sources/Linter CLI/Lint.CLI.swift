@@ -8,8 +8,8 @@ import Linter_Reporter_Text
 import Terminal
 
 #if os(Windows)
-    import Windows_32_Kernel_Directory
-    import Windows_32_Kernel_Terminal
+    import Microsoft_Windows_32_Kernel_Directory
+    import Microsoft_Windows_32_Kernel_Terminal
 #endif
 
 extension Lint.Reporter.Format: ExpressibleByArgument {}
@@ -91,7 +91,7 @@ extension Lint.CLI {
                 _ = try Terminal.Stream.stderr.write(bytes(of: text))
             } catch {}
         #else
-            do throws(Windows.`32`.Kernel.IO.Write.Error) {
+            do throws(Microsoft.Windows.`32`.Kernel.IO.Write.Error) {
                 _ = try Terminal.Stream.stderr.write(bytes(of: text))
             } catch {}
         #endif
@@ -112,9 +112,9 @@ extension Lint.CLI {
                 result = nil
             }
         #else
-            do throws(Windows.`32`.Kernel.Directory.Working.Error) {
+            do throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) {
                 result = Swift.String(
-                    decoding: try Windows.`32`.Kernel.Directory.Working.get(),
+                    decoding: try Microsoft.Windows.`32`.Kernel.Directory.Working.get(),
                     as: UTF16.self
                 )
             } catch {
