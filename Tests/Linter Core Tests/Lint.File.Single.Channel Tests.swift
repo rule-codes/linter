@@ -110,6 +110,41 @@ extension `Lint.File.Single.Channel Tests`.Test {
     }
 
     @Test
+    func `A manifest file in the channel's JSON reads as its rules and paths`() throws(Lint.File.Single.Channel.Error) {
+        let content = #"{"enabled":["raw value access"],"disabled":["int public parameter"],"excluded":["/tmp/skipped"]}"#
+        guard let path = Self.writeFixture(key: "fixture-text", content: content) else { return }
+        let read = try Lint.File.Single.Channel.parent.resolve(raw: path.string)
+        #expect(
+            read
+                == Lint.Manifest(
+                    enabled: ["raw value access"],
+                    disabled: ["int public parameter"],
+                    excluded: [File.Path("/tmp/skipped")]
+                )
+        )
+    }
+
+    @Test
+    func `A manifest is written as the channel's JSON`() throws {
+        guard let root = Self.freshRoot(key: "fixture-write") else { return }
+        let manifest = Lint.Manifest(
+            enabled: ["raw value access"],
+            disabled: ["int public parameter"],
+            excluded: [File.Path("/tmp/skipped")]
+        )
+        let written = try Lint.File.Single.Channel.selection.write(
+            manifest,
+            consumerPackageRoot: root,
+            nonce: "fixture"
+        )
+        let text = try Lint.File.Single.contents(of: written)
+        #expect(
+            text
+                == #"{"enabled":["raw value access"],"disabled":["int public parameter"],"excluded":["/tmp/skipped"]}"#
+        )
+    }
+
+    @Test
     func `The nonce makes the temp-file name unique per run`() throws(Path::Path.Error) {
         let root = File.Path("/tmp/swift-linter-nonce-test")
         let fixed = try Lint.File.Single.Channel.selection.path(
