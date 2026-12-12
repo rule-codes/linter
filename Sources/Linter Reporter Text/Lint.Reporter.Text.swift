@@ -5,7 +5,7 @@ public import Terminal
 #if !os(Windows)
     import ISO_9945_Kernel_Terminal
 #else
-    public import Microsoft_Windows_32_Kernel_Terminal
+    import Microsoft_Windows_32_Kernel_Terminal
 #endif
 
 extension Lint.Reporter {
