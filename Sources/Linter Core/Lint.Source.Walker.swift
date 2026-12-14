@@ -11,7 +11,6 @@ extension Lint.Source {
 
 extension Lint.Source.Walker {
 
-    /// The pattern `text` spells; `text` is a constant of this file, known to parse.
     private static func pattern(_ text: Swift.String) -> Glob.Pattern {
         do throws(Glob.Error) {
             return try Glob.Pattern(text)
@@ -67,8 +66,6 @@ extension Lint.Source.Walker {
         return results.sorted(by: { $0.underlying < $1.underlying })
     }
 
-    /// Whether a file says, in the comments it begins with, that a program writes it
-    /// (`// swift-format-ignore-file`): the formatter leaves it alone, and so does the lint.
     internal static func isGenerated(_ tree: SourceFileSyntax) -> Swift.Bool {
         guard let first = tree.firstToken(viewMode: .sourceAccurate) else { return false }
         return first.leadingTrivia.contains { piece in
@@ -101,10 +98,17 @@ extension Lint.Source.Walker {
                 !Self.isDocumentation(relative),
                 let parent = file.path.parent,
                 parent != root,
-                let source = try? Lint.File.Single.contents(of: file.path),
-                Self.isPackageManifest(source)
+                Self.isPackageManifest(at: file.path)
             else { return nil }
             return parent
+        }
+    }
+
+    fileprivate static func isPackageManifest(at path: File.Path) -> Swift.Bool {
+        do throws(File.System.Read.Full.Error) {
+            return Self.isPackageManifest(try Lint.File.Single.contents(of: path))
+        } catch {
+            return false
         }
     }
 

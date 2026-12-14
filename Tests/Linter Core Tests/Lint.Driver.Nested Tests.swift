@@ -14,7 +14,9 @@ extension `Lint.Driver.Nested Tests` {
                 key: key,
                 suffix: ""
             )
-            try? File.System.Delete.delete(at: root, contents: true ? .deleted : .kept)
+            if File(root).stat.exists {
+                try File.System.Delete.delete(at: root, contents: true ? .deleted : .kept)
+            }
             try File.System.Create.Directory.create(at: root, intermediates: true ? .created : .required)
             return root
         }
@@ -173,7 +175,7 @@ extension `Lint.Driver.Nested Tests` {
                 "{ \"object\": { \"pins\": [ \"stale-revision\" ] } }"
             )
 
-            _ = try? Lint.Driver.Nested.dispatch(at: root.string, arguments: [])
+            _ = Result { () throws(Lint.Driver.Nested.Error) in try Lint.Driver.Nested.dispatch(at: root.string, arguments: []) }
 
             #expect(!File(resolvedManifestPath).stat.exists)
             #expect(!File(workspaceStatePath).stat.exists)

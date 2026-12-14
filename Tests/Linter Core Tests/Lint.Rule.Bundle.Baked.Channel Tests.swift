@@ -63,7 +63,6 @@ extension `Lint.Rule.Bundle.Baked.Channel Tests`.Test {
         }
     }
 
-    // Windows has no empty variable: setting one to "" removes it, so the case exists only elsewhere.
     #if !os(Windows)
         @Test
         func `empty value throws`() {

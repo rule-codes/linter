@@ -53,10 +53,10 @@ extension Lint.Reporter.Structured {
                     ("suppressions", JSON(integerLiteral: summary.suppressed)),
                     ("repairProposals", JSON(integerLiteral: summary.repairs)),
                     ("controls", JSON(integerLiteral: outcome.controls.count)),
-                    ("failedControls", JSON(integerLiteral: outcome.failedControls.count)),
+                    ("failedControls", JSON(integerLiteral: outcome.controls.failed.count)),
                     (
                         "unmeasuredControls",
-                        JSON(integerLiteral: outcome.unmeasuredControls.count)
+                        JSON(integerLiteral: outcome.controls.unmeasured.count)
                     ),
                 ])
             ),

@@ -198,10 +198,10 @@ extension Lint {
             } catch {
                 failLoud("exit-policy channel: \(error)")
             }
-            if outcome.summary.unmeasured > 0 || !outcome.unmeasuredControls.isEmpty {
+            if outcome.summary.unmeasured > 0 || !outcome.controls.unmeasured.isEmpty {
                 Process.exit(2)
             }
-            if !outcome.failedControls.isEmpty || policy?.fails(for: outcome.findings) == true {
+            if !outcome.controls.failed.isEmpty || policy?.fails(for: outcome.findings) == true {
                 Process.exit(1)
             }
         } catch {

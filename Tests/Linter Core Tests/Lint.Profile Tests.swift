@@ -51,8 +51,8 @@ extension `Lint.Profile Tests`.Test.Unit {
             capturing: .all,
             configuration: Lint.Configuration { selected }
         )
-        #expect(outcome.failedControls.isEmpty)
-        #expect(outcome.unmeasuredControls.isEmpty)
+        #expect(outcome.controls.failed.isEmpty)
+        #expect(outcome.controls.unmeasured.isEmpty)
     }
 
     fileprivate static func rule(_ id: Swift.String) -> Lint.Rule.Configuration {

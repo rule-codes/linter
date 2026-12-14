@@ -106,9 +106,11 @@ import Testing
         }
 
         fileprivate static func discardScratch(of name: Swift.String) {
-            _ = try? Process.Spawn.run(
-                .init(executable: "/bin/rm", arguments: ["-rf", "\(fixture(name))/.swift-manifest"])
-            )
+            _ = Result { () throws(Process.Error) in
+                try Process.Spawn.run(
+                    .init(executable: "/bin/rm", arguments: ["-rf", "\(fixture(name))/.swift-manifest"])
+                )
+            }
         }
 
         fileprivate static func environment(

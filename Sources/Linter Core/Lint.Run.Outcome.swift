@@ -73,19 +73,4 @@ extension Lint.Run.Outcome {
             }
         }
     }
-
-    @inlinable
-    public var failedControls: [Lint.Run.Control.Evidence] {
-        controls.filter { control in
-            guard control.coverage == .measured else { return false }
-            return control.actualFindings != control.expectation.count
-        }
-    }
-
-    @inlinable
-    public var unmeasuredControls: [Lint.Run.Control.Evidence] {
-        controls.filter {
-            if case .unmeasured = $0.coverage { true } else { false }
-        }
-    }
 }

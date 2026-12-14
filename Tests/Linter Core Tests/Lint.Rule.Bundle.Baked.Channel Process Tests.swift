@@ -326,21 +326,26 @@ import Testing
             return Executable.run(runner, arguments: arguments, environment: Executable.environment(bundle: bundle))
         }
 
-        /// The profile the populated runner reads with `--profile`, written once to a temporary file.
         private static let alphaProfilePath: Swift.String? = {
             let json = #"{"schema":2,"revision":"fixture","bundle":"alpha","applicability":[],"rules":["bundle fixture alpha"]}"# + "\n"
-            do {
-                let path = try File.Path.Temporary.deterministic(
+            let path: File.Path
+            do throws(File.Path.Error) {
+                path = try File.Path.Temporary.deterministic(
                     prefix: "lint-bundle-channel-profile-",
                     key: "alpha",
                     suffix: ".json"
                 )
+            } catch {
+                Issue.record("alpha profile fixture path failed: \(error)")
+                return nil
+            }
+            do throws(File.System.Write.Atomic.Error) {
                 try File(path).write.atomic(json)
-                return path.string
             } catch {
                 Issue.record("alpha profile fixture write failed: \(error)")
                 return nil
             }
+            return path.string
         }()
 
         @Test

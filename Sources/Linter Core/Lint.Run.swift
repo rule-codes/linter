@@ -154,17 +154,17 @@ extension Lint.Run {
                 )
                 let severity = entry.severity ?? entry.rule.severity.default
                 let observation = entry.rule.observe(parsed, severity)
-                let coverage: Lint.Rule.Coverage
-                if observation.applicability == control.applicability {
-                    coverage = observation.coverage
-                } else {
-                    coverage = .unmeasured(
-                        .other(
-                            code: "control-applicability-mismatch",
-                            detail: control.id.underlying
+                let coverage: Lint.Rule.Coverage =
+                    if observation.applicability == control.applicability {
+                        observation.coverage
+                    } else {
+                        .unmeasured(
+                            .other(
+                                code: "control-applicability-mismatch",
+                                detail: control.id.underlying
+                            )
                         )
-                    )
-                }
+                    }
                 evidence.append(
                     .init(
                         identity: control.id,
