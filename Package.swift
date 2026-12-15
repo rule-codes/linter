@@ -93,10 +93,7 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/process", branch: "main"),
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "604.0.0"..<"605.0.0"),
-        .package(
-            url: "https://github.com/apple/swift-argument-parser.git",
-            .upToNextMajor(from: "1.5.0")
-        ),
+        .package(url: "https://github.com/rule-codes/command", branch: "main"),
     ],
     targets: [
         .target(
@@ -201,7 +198,7 @@ let package = Package(
             name: "Linter CLI",
             dependencies: [
                 .target(name: "Linter"),
-                .product(name: "ArgumentParser", package: "swift-argument-parser"),
+                .product(name: "Command", package: "command"),
                 .product(name: "Environment", package: "environment"),
                 .product(name: "Kernel", package: "kernel"),
                 .product(
@@ -243,6 +240,13 @@ let package = Package(
                 .target(name: "Linter")
             ],
             path: "Tests/Fixtures/bundle-channel-empty-executable"
+        ),
+        .executableTarget(
+            name: "swift-linter-exit-fixture",
+            dependencies: [
+                .product(name: "Process", package: "process")
+            ],
+            path: "Tests/Fixtures/exit-status-executable"
         ),
         .testTarget(
             name: "Linter Core Tests",

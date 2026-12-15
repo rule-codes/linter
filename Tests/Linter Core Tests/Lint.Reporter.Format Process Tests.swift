@@ -640,4 +640,67 @@ import Testing
         }
     }
 
+    extension Lint.Reporter.Format.`Process Integration` {
+        fileprivate typealias Executable = `Lint.Reporter.Format Tests`.Test.Executable
+
+        fileprivate static func cli() -> Swift.String? {
+            guard let cli = Executable.product(Executable.cli, variable: "SWIFT_LINTER_TEST_CLI") else {
+                Issue.record(Comment(rawValue: Executable.missing(Executable.cli)))
+                return nil
+            }
+            return cli
+        }
+
+        @Test
+        func `A bad argument exits with the usage code`() {
+            guard let cli = Self.cli() else { return }
+            guard
+                let output = Executable.run(
+                    cli,
+                    arguments: ["--format", "checkstyle", Executable.fixture("report-format-direct")],
+                    environment: Executable.environment()
+                )
+            else { return }
+            #expect(output.status == .exited(code: 64))
+            #expect(!Executable.stderr(output).contains("active rules"))
+        }
+
+        @Test
+        func `A local runner with a Lint.swift path exits with the usage code`() {
+            guard let cli = Self.cli() else { return }
+            guard
+                let output = Executable.run(
+                    cli,
+                    arguments: [
+                        "--local-runner", "/nonexistent-runner",
+                        "--lint-swift-path", "/nonexistent/Lint.swift",
+                        Executable.fixture("report-format-direct"),
+                    ],
+                    environment: Executable.environment()
+                )
+            else { return }
+            #expect(output.status == .exited(code: 64))
+            #expect(Executable.stderr(output).contains("cannot be combined with --lint-swift-path"))
+        }
+
+        @Test
+        func `A failing child passes its exit code through`() {
+            guard let cli = Self.cli() else { return }
+            guard let child = Executable.requireBuilt("swift-linter-exit-fixture") else { return }
+            guard
+                let output = Executable.run(
+                    cli,
+                    arguments: [Executable.fixture("report-format-nested")],
+                    environment: Executable.environment(
+                        linter: Executable.root(),
+                        bundle: "alpha",
+                        dispatch: child
+                    ),
+                    timeout: .seconds(60)
+                )
+            else { return }
+            #expect(output.status == .exited(code: 3))
+        }
+    }
+
 #endif
