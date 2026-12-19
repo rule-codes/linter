@@ -302,7 +302,7 @@ extension Lint.Run {
                 guard let text = Swift.String(validating: bytes, as: UTF8.self) else { continue }
                 let tree = Parser.parse(source: text)
                 names.formUnion(Lint.Brand.types(in: tree))
-                index.merge(.collect(from: tree, path: sourcePath.underlying))
+                index.merge(.collect(from: tree, path: sourcePath))
             }
         }
         return (names, index)
