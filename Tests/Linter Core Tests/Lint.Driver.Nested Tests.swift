@@ -1,7 +1,7 @@
 import File_System
 import Testing
 
-@testable import Linter_Core
+@testable import Lint
 
 enum `Lint.Driver.Nested Tests` {}
 

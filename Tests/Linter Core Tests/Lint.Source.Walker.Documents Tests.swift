@@ -2,7 +2,7 @@ import File_System
 import Foundation
 import Testing
 
-@testable import Linter_Core
+@testable import Lint
 
 extension `Lint.Source.Walker Tests`.Test.Integration {
     @Test

@@ -1,6 +1,6 @@
 public import File_System
 internal import JSON
-public import Linter_Core
+public import Lint
 
 extension Lint {
     public struct Profile: Sendable {

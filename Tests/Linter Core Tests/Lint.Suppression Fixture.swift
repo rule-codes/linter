@@ -3,8 +3,6 @@ import Foundation
 import Lint
 import Testing
 
-@testable import Linter_Core
-
 extension `Lint.Suppression Tests`.Test.`Engine Integration` {
 
     static func writeFixture(content: Swift.String) -> File.Path? {

@@ -1,7 +1,6 @@
 internal import File_System
 internal import JSON
 public import Lint
-public import Linter_Core
 public import Package_Manager_Model
 internal import Process
 internal import Standard_Library_Extensions

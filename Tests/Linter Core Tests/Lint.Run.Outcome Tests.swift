@@ -6,7 +6,7 @@ import Linter_Reporter_Structured
 import Linter_Reporter_Text
 import Testing
 
-@testable import Linter_Core
+@testable import Lint
 
 enum `Lint.Run.Outcome Tests` {}
 

@@ -5,7 +5,7 @@ import SwiftSyntax
 import Testing
 import Text
 
-@testable import Linter_Core
+@testable import Lint
 
 enum `Lint.Suppression Tests` {}
 

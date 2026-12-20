@@ -1,6 +1,5 @@
 import JSON
 public import Lint
-public import Linter_Core
 import Linter_Reporter_Text
 public import Terminal
 

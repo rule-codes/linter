@@ -1,6 +1,6 @@
 import Testing
 
-@testable import Linter_Core
+@testable import Lint
 
 extension `Lint.File.Single Tests`.Test {
     @Suite

@@ -99,7 +99,6 @@ let package = Package(
         .target(
             name: "Linter Reporter Text",
             dependencies: [
-                .target(name: "Linter Core"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Lint", package: "lint"),
@@ -119,7 +118,6 @@ let package = Package(
         .target(
             name: "Linter Reporter SARIF",
             dependencies: [
-                .target(name: "Linter Core"),
                 .target(name: "Linter Reporter Text"),
                 .product(name: "Lint", package: "lint"),
                 .product(name: "Terminal", package: "terminal"),
@@ -139,41 +137,15 @@ let package = Package(
         .target(
             name: "Linter Reporter Structured",
             dependencies: [
-                .target(name: "Linter Core"),
+                .product(name: "Lint", package: "lint"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "Path", package: "path"),
             ]
         ),
         .target(
-            name: "Linter Core",
-            dependencies: [
-                .product(name: "ASCII", package: "ascii"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Text", package: "text"),
-                .product(name: "Glob", package: "glob"),
-                .product(name: "Lint", package: "lint"),
-                .product(name: "Manifest", package: "manifest"),
-                .product(name: "Package", package: "package"),
-                .product(name: "Environment", package: "environment"),
-                .product(name: "File System", package: "file-system"),
-                .product(name: "JSON", package: "json"),
-                .product(name: "Manifest Executable", package: "manifest-executable"),
-                .product(name: "Manifest Loader", package: "manifest-loader"),
-                .product(name: "Manifest Resolver", package: "manifest-resolver"),
-                .product(name: "Package Manager", package: "package-manager"),
-                .product(name: "Process", package: "process"),
-                .product(name: "Package Manager Model", package: "package-manager"),
-                .product(name: "URI", package: "uri"),
-                .product(name: "Version", package: "version"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftParser", package: "swift-syntax"),
-                .product(name: "SwiftOperators", package: "swift-syntax"),
-            ]
-        ),
-        .target(
             name: "Linter",
             dependencies: [
-                .target(name: "Linter Core"),
+                .product(name: "Lint", package: "lint"),
                 .target(name: "Linter Reporter Text"),
                 .target(name: "Linter Reporter SARIF"),
                 .target(name: "Linter Reporter Structured"),
@@ -252,7 +224,6 @@ let package = Package(
             name: "Linter Core Tests",
             dependencies: [
                 .target(name: "Linter"),
-                .target(name: "Linter Core"),
                 .target(name: "Linter Reporter Text"),
                 .target(name: "Linter Reporter SARIF"),
                 .product(name: "Environment", package: "environment"),

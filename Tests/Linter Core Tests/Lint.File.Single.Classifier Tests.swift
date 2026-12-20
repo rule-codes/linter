@@ -1,7 +1,7 @@
 import Linter
 import Testing
 
-@testable import Linter_Core
+@testable import Lint
 
 enum `Lint.File.Single.Classifier Tests` {}
 

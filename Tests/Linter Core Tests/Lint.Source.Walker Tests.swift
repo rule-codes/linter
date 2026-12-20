@@ -2,7 +2,7 @@ import File_System
 import Linter
 import Testing
 
-@testable import Linter_Core
+@testable import Lint
 
 enum `Lint.Source.Walker Tests` {}
 

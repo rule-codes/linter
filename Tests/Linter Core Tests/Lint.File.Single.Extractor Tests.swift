@@ -2,7 +2,7 @@ import File_System
 import Package_Manager_Model
 import Testing
 
-@testable import Linter_Core
+@testable import Lint
 
 enum `Lint.File.Single.Extractor Tests` {}
 

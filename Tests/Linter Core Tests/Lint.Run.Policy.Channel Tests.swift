@@ -2,7 +2,7 @@ import Environment
 import Kernel
 import Testing
 
-@testable import Linter_Core
+@testable import Lint
 
 enum `Lint.Run.Policy.Channel Tests` {}
 

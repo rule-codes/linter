@@ -5,7 +5,7 @@ import Manifest_Executable
 import Package_Manager_Model
 import Testing
 
-@testable import Linter_Core
+@testable import Lint
 
 extension `Lint.File.Single Tests`.Test {
     @Suite

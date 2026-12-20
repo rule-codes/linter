@@ -1,5 +1,5 @@
 public import Cardinal
-public import Linter_Core
+public import Lint
 public import Terminal
 
 #if !os(Windows)

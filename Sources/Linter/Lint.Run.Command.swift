@@ -1,4 +1,4 @@
-public import Linter_Core
+public import Lint
 
 extension Lint.Run {
     public enum Command: Swift.Equatable, Swift.Sendable {

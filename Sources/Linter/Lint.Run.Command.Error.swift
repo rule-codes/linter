@@ -1,4 +1,4 @@
-public import Linter_Core
+public import Lint
 
 extension Lint.Run.Command {
     public enum Error: Swift.Error, Swift.Equatable, Swift.Sendable {
