@@ -3,6 +3,7 @@ import File_System
 import Linter
 import Manifest_Executable
 import Package_Manager_Model
+import Path
 import Testing
 
 @testable import Lint
@@ -171,7 +172,7 @@ extension `Lint.File.Single Tests`.Test.Eval.Unit {
         #expect(extracted.isEmpty)
 
         let linter = try Lint.File.Single.Eval.linterDependency(path: root)
-        #expect(linter.source == .path(root))
+        #expect(linter.source == .path(try Path::Path(validating: root)))
         #expect(linter.name == Package.Name(Lint.File.Single.Eval.pathIdentity(root)))
         #expect(linter.products == ["Linter"])
 
@@ -185,7 +186,7 @@ extension `Lint.File.Single Tests`.Test.Eval.Unit {
         )
         #expect(configuration.name == "Lint Eval")
         #expect(configuration.dependencies.count == 1)
-        #expect(configuration.dependencies.first?.source == .path(root))
+        #expect(configuration.dependencies.first?.source == .path(try Path::Path(validating: root)))
         #expect(configuration.dependencies.first?.name == Package.Name(Lint.File.Single.Eval.pathIdentity(root)))
         #expect(configuration.dependencies.first?.products == ["Linter"])
         #expect(configuration.platforms == [".macOS(.v27)"])
@@ -207,7 +208,7 @@ extension `Lint.File.Single Tests`.Test.Eval.Unit {
         let linter = try Lint.File.Single.Eval.linterDependency(path: nil)
         #expect(linter.name == "linter")
         #expect(linter.products == ["Linter"])
-        #expect(linter.source != .path(Self.root()))
+        #expect(linter.source != .path(try Path::Path(validating: Self.root())))
     }
 
     @Test

@@ -153,6 +153,7 @@ let package = Package(
                 .product(name: "File System", package: "file-system"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "Package", package: "package"),
+                .product(name: "Path", package: "path"),
                 .product(name: "Process", package: "process"),
                 .product(
                     name: "Standard Library Extensions",
@@ -236,6 +237,7 @@ let package = Package(
                 .product(name: "Process", package: "process"),
                 .product(name: "Manifest Executable", package: "manifest-executable"),
                 .product(name: "Package Manager Model", package: "package-manager"),
+                .product(name: "Path", package: "path"),
                 .product(name: "URI", package: "uri"),
             ]
         ),

@@ -1,5 +1,6 @@
 public import IETF_RFC_3986
 public import Package_Manager_Model
+public import Path
 public import URI
 public import Version
 
@@ -7,12 +8,11 @@ extension Package.Dependency {
 
     @inlinable
     public static func package(
-        // swift-linter:disable:next raw concept
-        // REASON: a Lint manifest's .package(path:) text, written as a literal, usually relative, and stored as Package.Dependency.Source.path, whose payload Package_Manager_Model holds as text; Path::Path has no literal without ISO_9945_Kernel_File in every Lint.swift.
-        path: Swift.String,
+        path: Path::Path,
         products: [Package.Product.Name]
     ) -> Package.Dependency {
-        let basename: Swift.String = path.split(separator: "/").last.map(Swift.String.init) ?? path
+        let text: Swift.String = path.description
+        let basename: Swift.String = text.split(separator: "/").last.map(Swift.String.init) ?? text
         return Package.Dependency(
             source: .path(path),
             name: Package.Name(_unchecked: basename),
