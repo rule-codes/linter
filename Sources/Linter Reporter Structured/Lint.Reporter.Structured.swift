@@ -1,3 +1,4 @@
+internal import Cardinal
 internal import File_System
 import JSON
 public import Lint
@@ -37,21 +38,21 @@ extension Lint.Reporter.Structured {
             (
                 "summary",
                 JSON.object([
-                    ("files", JSON(integerLiteral: summary.files)),
-                    ("activeRules", JSON(integerLiteral: summary.rules)),
-                    ("applicableRules", JSON(integerLiteral: summary.applicable)),
+                    ("files", JSON(integerLiteral: Int(clamping: summary.files))),
+                    ("activeRules", JSON(integerLiteral: Int(clamping: summary.rules))),
+                    ("applicableRules", JSON(integerLiteral: Int(clamping: summary.applicable))),
                     (
                         "applicableObservations",
-                        JSON(integerLiteral: summary.observations)
+                        JSON(integerLiteral: Int(clamping: summary.observations))
                     ),
-                    ("measuredObservations", JSON(integerLiteral: summary.measured)),
+                    ("measuredObservations", JSON(integerLiteral: Int(clamping: summary.measured))),
                     (
                         "unmeasuredObservations",
-                        JSON(integerLiteral: summary.unmeasured)
+                        JSON(integerLiteral: Int(clamping: summary.unmeasured))
                     ),
-                    ("findings", JSON(integerLiteral: summary.findings)),
-                    ("suppressions", JSON(integerLiteral: summary.suppressed)),
-                    ("repairProposals", JSON(integerLiteral: summary.repairs)),
+                    ("findings", JSON(integerLiteral: Int(clamping: summary.findings))),
+                    ("suppressions", JSON(integerLiteral: Int(clamping: summary.suppressed))),
+                    ("repairProposals", JSON(integerLiteral: Int(clamping: summary.repairs))),
                     ("controls", JSON(integerLiteral: outcome.controls.count)),
                     ("failedControls", JSON(integerLiteral: outcome.controls.failed.count)),
                     (
@@ -79,7 +80,7 @@ extension Lint.Reporter.Structured {
             ("identity", JSON(stringLiteral: evidence.identity.underlying)),
             ("rule", JSON(stringLiteral: evidence.rule.underlying)),
             ("expectation", expectation),
-            ("actualFindings", JSON(integerLiteral: evidence.actualFindings)),
+            ("actualFindings", JSON(integerLiteral: Int(clamping: evidence.actualFindings))),
             ("coverage", coverage(evidence.coverage)),
         ])
     }

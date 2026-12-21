@@ -137,6 +137,7 @@ let package = Package(
         .target(
             name: "Linter Reporter Structured",
             dependencies: [
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Lint", package: "lint"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "Path", package: "path"),
