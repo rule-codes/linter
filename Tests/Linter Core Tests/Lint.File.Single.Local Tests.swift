@@ -8,7 +8,7 @@ extension `Lint.File.Single Tests`.Test {
 }
 
 extension `Lint.File.Single Tests`.Test.`Local runner` {
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Unsupported selections fail before package evaluation or runner execution`() throws {
         let components = #filePath.split(omittingEmptySubsequences: false, whereSeparator: { $0 == "/" || $0 == "\\" })
         let root = components.dropLast(3).joined(separator: "/")

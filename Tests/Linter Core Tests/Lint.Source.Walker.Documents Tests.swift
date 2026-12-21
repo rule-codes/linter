@@ -5,7 +5,7 @@ import Testing
 @testable import Lint
 
 extension `Lint.Source.Walker Tests`.Test.Integration {
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `documents(under:) lists every markdown file, catalogs included, outside build state`() throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("walker-documents-\(UUID().uuidString)")
         let root = try File.Path(directory.path)
@@ -23,7 +23,7 @@ extension `Lint.Source.Walker Tests`.Test.Integration {
 }
 
 extension `Lint.Source.Walker Tests`.Test.Integration {
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `packages(under:) lists each folder holding a nested package manifest, outside build state`() throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("walker-packages-\(UUID().uuidString)")
         let root = try File.Path(directory.path)
