@@ -1,4 +1,5 @@
 internal import Environment
+public import Linter_Reporter_Text
 
 extension Lint.Reporter.Format {
 

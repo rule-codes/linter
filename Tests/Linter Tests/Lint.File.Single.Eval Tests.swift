@@ -1,6 +1,7 @@
 import Environment
 import File_System
 import Linter
+import Linter_Reporter_Text
 import Manifest_Executable
 import Package_Manager_Model
 import Path

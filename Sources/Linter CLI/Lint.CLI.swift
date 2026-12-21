@@ -4,6 +4,7 @@ import File_System
 import Kernel
 import Linter
 import Linter_Reporter_SARIF
+import Linter_Reporter_Structured
 import Linter_Reporter_Text
 import Terminal
 

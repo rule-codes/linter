@@ -35,23 +35,13 @@ let package = Package(
     ],
     dependencies: [
         .package(
-            url: "https://github.com/rule-codes/ascii",
-            branch: "main"
-        ),
-        .package(
             url: "https://github.com/rule-codes/cardinal",
             branch: "main"
-        ),
-        .package(
-            url: "https://github.com/rule-codes/glob",
-            branch: "main",
-            traits: ["Parser"]
         ),
         .package(
             url: "https://github.com/rule-codes/lint",
             branch: "main"
         ),
-        .package(url: "https://github.com/rule-codes/manifest", branch: "main", traits: ["Parser"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/text", branch: "main", traits: ["Byte"]),
         .package(
@@ -84,15 +74,12 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/path", branch: "main"),
         .package(url: "https://github.com/rule-codes/json", branch: "main"),
         .package(url: "https://github.com/rule-codes/kernel", branch: "main"),
-        .package(url: "https://github.com/rule-codes/manifest-loader", branch: "main"),
-        .package(url: "https://github.com/rule-codes/manifest-resolver", branch: "main"),
         .package(url: "https://github.com/rule-codes/manifest-executable", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/package-manager",
             branch: "main"
         ),
         .package(url: "https://github.com/rule-codes/process", branch: "main"),
-        .package(url: "https://github.com/swiftlang/swift-syntax.git", "604.0.0"..<"605.0.0"),
         .package(url: "https://github.com/rule-codes/command", branch: "main"),
     ],
     targets: [
@@ -223,7 +210,7 @@ let package = Package(
             path: "Tests/Fixtures/exit-status-executable"
         ),
         .testTarget(
-            name: "Linter Core Tests",
+            name: "Linter Tests",
             dependencies: [
                 .target(name: "Linter"),
                 .target(name: "Linter Reporter Text"),

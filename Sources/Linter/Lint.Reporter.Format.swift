@@ -1,3 +1,6 @@
+internal import Linter_Reporter_SARIF
+internal import Linter_Reporter_Structured
+public import Linter_Reporter_Text
 public import Terminal
 
 extension Lint.Reporter.Format {

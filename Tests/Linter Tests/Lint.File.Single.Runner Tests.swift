@@ -1,5 +1,6 @@
 import Environment
 import Linter
+import Linter_Reporter_Text
 import Testing
 
 @testable import Lint

@@ -3,6 +3,7 @@ import JSON
 import Kernel
 import Linter
 import Linter_Reporter_Structured
+import Linter_Reporter_Text
 import Testing
 
 enum `Lint.Reporter.Format Tests` {}
