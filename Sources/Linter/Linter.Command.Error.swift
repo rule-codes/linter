@@ -1,6 +1,4 @@
-public import Lint
-
-extension Lint.Run.Command {
+extension Linter.Command {
     public enum Error: Swift.Error, Swift.Equatable, Swift.Sendable {
         case unknownOption(Swift.String)
         case usage(Swift.String)

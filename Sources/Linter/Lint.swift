@@ -36,16 +36,16 @@ extension Lint {
     }
 
     public static func run(bundles: [Lint.Rule.Bundle.Baked: [Lint.Rule.Configuration]]) {
-        let command: Self.Run.Command
-        do throws(Self.Run.Command.Error) {
+        let command: Linter.Command
+        do throws(Linter.Command.Error) {
             command = try .parse([Swift.String](Swift.CommandLine.arguments.dropFirst()))
         } catch {
             let message: Swift.String =
                 switch error {
                 case .unknownOption(let option):
-                    "unknown option '\(option)'; \(Self.Run.Command.usage)"
+                    "unknown option '\(option)'; \(Linter.Command.usage)"
 
-                case .usage(let usage): "\(usage); \(Self.Run.Command.usage)"
+                case .usage(let usage): "\(usage); \(Linter.Command.usage)"
                 }
             failLoud(message)
         }

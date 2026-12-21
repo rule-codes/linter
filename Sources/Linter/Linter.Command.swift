@@ -1,6 +1,4 @@
-public import Lint
-
-extension Lint.Run {
+extension Linter {
     public enum Command: Swift.Equatable, Swift.Sendable {
         case inventory
         case profile(path: Swift.String, paths: [Swift.String])
@@ -8,7 +6,7 @@ extension Lint.Run {
     }
 }
 
-extension Lint.Run.Command {
+extension Linter.Command {
 
     public static let usage: Swift.String =
         "usage: --inventory | --profile <profile.json> <path> ... | [<path> ...]; "
