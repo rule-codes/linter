@@ -16,14 +16,20 @@ extension Lint.Reporter {
 extension Lint.Reporter.Text {
 
     #if !os(Windows)
-        fileprivate static func bytes(of text: Swift.String) -> [Byte] {
-            [Byte](utf8: text)
-        }
+        fileprivate typealias Unit = Byte
     #else
-        fileprivate static func bytes(of text: Swift.String) -> [Swift.UInt8] {
-            Swift.Array(text.utf8)
-        }
+        fileprivate typealias Unit = Swift.UInt8
     #endif
+
+    fileprivate typealias Buffer = ContiguousArray<Unit>
+
+    fileprivate static func append(_ text: Swift.String, to buffer: inout Buffer) {
+        buffer.append(contentsOf: text.utf8.lazy.map { Unit($0) })
+    }
+
+    fileprivate static func bytes(of text: Swift.String) -> Buffer {
+        Buffer(text.utf8.lazy.map { Unit($0) })
+    }
 }
 
 extension Lint.Reporter.Text {
@@ -46,15 +52,18 @@ extension Lint.Reporter.Text {
         findings: Cardinal,
         to write: Terminal.Stream.Write
     ) {
-        let line: Swift.String = Summary.line(
+        var buffer = Buffer()
+        buffer.reserveCapacity(package.utf8.count + Summary.capacity)
+        Summary.pieces(
             package: package,
             activeRules: activeRules,
             excludedRules: excludedRules,
             filesLinted: filesLinted,
             violations: violations,
             findings: findings
-        )
-        Self.write(bytes(of: line + "\n"), to: write)
+        ) { append($0, to: &buffer) }
+        append("\n", to: &buffer)
+        Self.write(buffer, to: write)
     }
 
     public static func emit(
@@ -68,7 +77,13 @@ extension Lint.Reporter.Text {
         error message: Swift.String,
         to write: Terminal.Stream.Write
     ) {
-        Self.write(bytes(of: "[Lint] error: " + message + "\n"), to: write)
+        let prefix = "[Lint] error: "
+        var buffer = Buffer()
+        buffer.reserveCapacity(prefix.utf8.count + message.utf8.count + 1)
+        append(prefix, to: &buffer)
+        append(message, to: &buffer)
+        append("\n", to: &buffer)
+        Self.write(buffer, to: write)
     }
 
     public static func report(for findings: [Lint.Finding]) -> Swift.String {
@@ -94,14 +109,14 @@ extension Lint.Reporter.Text {
 extension Lint.Reporter.Text {
     #if !os(Windows)
         fileprivate static func write(
-            _ bytes: [Byte],
+            _ bytes: Buffer,
             to write: Terminal.Stream.Write
         ) {
             do throws(ISO.`9945`.Kernel.IO.Write.Error) { _ = try write(bytes) } catch {}
         }
     #else
         fileprivate static func write(
-            _ bytes: [Swift.UInt8],
+            _ bytes: Buffer,
             to write: Terminal.Stream.Write
         ) {
             do throws(Microsoft.Windows32.Kernel.IO.Write.Error) { _ = try write(bytes) } catch {}

@@ -136,7 +136,7 @@ extension Lint {
         Process.exit(1)
     }
 
-    public static func run(configuration: Lint.Configuration) {
+    static func run(configuration: Lint.Configuration) {
         run(
             configuration: configuration,
             paths: [Swift.String](Swift.CommandLine.arguments.dropFirst())

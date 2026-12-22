@@ -16,14 +16,47 @@ extension Lint.Reporter.Text.Summary {
         violations: Cardinal,
         findings: Cardinal
     ) -> Swift.String {
-        let ruleSet: Swift.String =
-            excludedRules > 0
-            ? "\(activeRules) active rules (−\(excludedRules) excluded)"
-            : "\(activeRules) active rules"
-        let fileWord: Swift.String = filesLinted == 1 ? "file" : "files"
-        let violationWord: Swift.String = violations == 1 ? "violation" : "violations"
-        let findingWord: Swift.String = findings == 1 ? "finding" : "findings"
-        return "\(package) · \(ruleSet) · \(filesLinted) \(fileWord) linted · "
-            + "\(violations) \(violationWord) · \(findings) \(findingWord)"
+        var line = ""
+        line.reserveCapacity(package.utf8.count + Self.capacity)
+        Self.pieces(
+            package: package,
+            activeRules: activeRules,
+            excludedRules: excludedRules,
+            filesLinted: filesLinted,
+            violations: violations,
+            findings: findings
+        ) { line += $0 }
+        return line
+    }
+
+    static var capacity: Swift.Int { 192 }
+
+    static func pieces(
+        package: Swift.String,
+        activeRules: Cardinal,
+        excludedRules: Cardinal,
+        filesLinted: Cardinal,
+        violations: Cardinal,
+        findings: Cardinal,
+        to append: (Swift.String) -> Void
+    ) {
+        append(package)
+        append(" · ")
+        append("\(activeRules)")
+        append(" active rules")
+        if excludedRules > 0 {
+            append(" (−")
+            append("\(excludedRules)")
+            append(" excluded)")
+        }
+        append(" · ")
+        append("\(filesLinted)")
+        append(filesLinted == 1 ? " file" : " files")
+        append(" linted · ")
+        append("\(violations)")
+        append(violations == 1 ? " violation" : " violations")
+        append(" · ")
+        append("\(findings)")
+        append(findings == 1 ? " finding" : " findings")
     }
 }
