@@ -207,7 +207,7 @@ extension `Lint.File.Single Tests`.Test.Eval.Unit {
 
     @Test
     func `Without a linter path the eval manifest depends on the published engine`() throws {
-        let linter = Lint.File.Single.Eval.linterDependency(path: nil)
+        let linter = try Lint.File.Single.Eval.linterDependency(path: nil)
         #expect(linter.name == "linter")
         #expect(linter.products == ["Linter"])
         #expect(linter.source != .path(try Path::Path(validating: Self.root())))

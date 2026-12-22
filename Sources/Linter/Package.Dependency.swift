@@ -67,7 +67,7 @@ extension Package.Dependency {
             name.removeLast(4)
         }
         return Package.Dependency(
-            source: .url(url, .branch(branch.rawValue)),
+            source: .url(url, .branch(branch)),
             name: Package.Name(_unchecked: name),
             products: products
         )
