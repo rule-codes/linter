@@ -121,7 +121,7 @@ extension Lint.Reporter.SARIF {
             _ bytes: [Swift.UInt8],
             to write: Terminal.Stream.Write
         ) {
-            do throws(Microsoft.Windows.`32`.Kernel.IO.Write.Error) { _ = try write(bytes) } catch {}
+            do throws(Microsoft.Windows32.Kernel.IO.Write.Error) { _ = try write(bytes) } catch {}
         }
     #endif
 }
