@@ -1,1 +1,1 @@
-let _ = SomeType(__unchecked: ())
+let _ = SomeType()

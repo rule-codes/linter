@@ -1,1 +1,1 @@
-let _ = OtherType(__unchecked: ())
+let _ = OtherType()
