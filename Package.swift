@@ -43,12 +43,7 @@ let package = Package(
             branch: "main"
         ),
         .package(url: "https://github.com/rule-codes/git", branch: "main"),
-        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/text", branch: "main", traits: ["Byte"]),
-        .package(
-            url: "https://github.com/rule-codes/package",
-            branch: "main"
-        ),
         .package(
             url: "https://github.com/rule-codes/standard-library-extensions",
             branch: "main"
@@ -68,7 +63,6 @@ let package = Package(
             traits: ["Terminal"]
         ),
         .package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main", traits: ["Terminal", "Directory"]),
-        .package(url: "https://github.com/rule-codes/uri", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/environment", branch: "main"),
         .package(url: "https://github.com/rule-codes/file-system", branch: "main", traits: ["Glob"]),
@@ -88,7 +82,6 @@ let package = Package(
             name: "Linter Reporter Text",
             dependencies: [
                 .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Byte", package: "byte"),
                 .product(name: "Lint", package: "lint"),
                 .product(name: "Terminal", package: "terminal"),
                 .product(
@@ -128,7 +121,6 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Lint", package: "lint"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "Path", package: "path"),
             ]
         ),
         .target(
@@ -142,7 +134,6 @@ let package = Package(
                 .product(name: "Environment", package: "environment"),
                 .product(name: "File System", package: "file-system"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "Package", package: "package"),
                 .product(name: "Path", package: "path"),
                 .product(name: "Process", package: "process"),
                 .product(
@@ -228,7 +219,6 @@ let package = Package(
                 .product(name: "Manifest Executable", package: "manifest-executable"),
                 .product(name: "Package Manager Model", package: "package-manager"),
                 .product(name: "Path", package: "path"),
-                .product(name: "URI", package: "uri"),
             ]
         ),
     ],
