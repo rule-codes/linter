@@ -20,7 +20,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Linter Reporter Text` (library)
 - `Linter Reporter SARIF` (library)
 - `Linter Reporter Structured` (library)
-- `swift-linter` (executable)
 
 ## Platforms
 

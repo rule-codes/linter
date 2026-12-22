@@ -28,10 +28,6 @@ let package = Package(
             name: "Linter Reporter Structured",
             targets: ["Linter Reporter Structured"]
         ),
-        .executable(
-            name: "swift-linter",
-            targets: ["Linter CLI"]
-        ),
     ],
     dependencies: [
         .package(
@@ -62,7 +58,7 @@ let package = Package(
             branch: "main",
             traits: ["Terminal"]
         ),
-        .package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main", traits: ["Terminal", "Directory"]),
+        .package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main", traits: ["Terminal"]),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/environment", branch: "main"),
         .package(url: "https://github.com/rule-codes/file-system", branch: "main", traits: ["Glob"]),
@@ -75,7 +71,6 @@ let package = Package(
             branch: "main"
         ),
         .package(url: "https://github.com/rule-codes/process", branch: "main"),
-        .package(url: "https://github.com/rule-codes/command", branch: "main"),
     ],
     targets: [
         .target(
@@ -149,25 +144,6 @@ let package = Package(
             ]
         ),
         .executableTarget(
-            name: "Linter CLI",
-            dependencies: [
-                .target(name: "Linter"),
-                .product(name: "Command", package: "command"),
-                .product(name: "Environment", package: "environment"),
-                .product(name: "Kernel", package: "kernel"),
-                .product(
-                    name: "Microsoft Windows 32 Kernel Directory",
-                    package: "microsoft-windows-32",
-                    condition: .when(platforms: [.windows])
-                ),
-                .product(
-                    name: "Microsoft Windows 32 Kernel Terminal",
-                    package: "microsoft-windows-32",
-                    condition: .when(platforms: [.windows])
-                ),
-            ]
-        ),
-        .executableTarget(
             name: "swift-linter-report-fixture",
             dependencies: [
                 .target(name: "Linter")
@@ -194,13 +170,6 @@ let package = Package(
                 .target(name: "Linter")
             ],
             path: "Tests/Fixtures/bundle-channel-empty-executable"
-        ),
-        .executableTarget(
-            name: "swift-linter-exit-fixture",
-            dependencies: [
-                .product(name: "Process", package: "process")
-            ],
-            path: "Tests/Fixtures/exit-status-executable"
         ),
         .testTarget(
             name: "Linter Tests",

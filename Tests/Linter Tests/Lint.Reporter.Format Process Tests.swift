@@ -1,5 +1,4 @@
 import Environment
-import JSON
 import Linter
 import Linter_Reporter_Text
 import Process
@@ -18,7 +17,6 @@ import Testing
     }
 
     extension `Lint.Reporter.Format Tests`.Test.Executable {
-        fileprivate static let cli = "swift-linter"
         fileprivate static let runner = "swift-linter-report-fixture"
         fileprivate static let invalidRunner = "swift-linter-invalid-control-fixture"
 
@@ -106,21 +104,10 @@ import Testing
             "\(root())/Tests/Fixtures/\(name)"
         }
 
-        fileprivate static func discardScratch(of name: Swift.String) {
-            _ = Result { () throws(Process.Error) in
-                try Process.Spawn.run(
-                    .init(executable: "/bin/rm", arguments: ["-rf", "\(fixture(name))/.swift-manifest"])
-                )
-            }
-        }
-
         fileprivate static func environment(
             format: Swift.String? = nil,
             policy: Swift.String? = nil,
-            runner: Swift.String? = nil,
-            linter: Swift.String? = nil,
-            bundle: Swift.String? = nil,
-            dispatch: Swift.String? = nil
+            bundle: Swift.String? = nil
         ) -> [Swift.String: Swift.String] {
             var values = Environment.Snapshot.current().values
             _ = values.removeValue(forKey: Lint.Reporter.Format.Channel.variable)
@@ -133,10 +120,7 @@ import Testing
             _ = values.removeValue(forKey: Lint.Driver.Dispatch.Prebuilt.variable)
             if let format { values[Lint.Reporter.Format.Channel.variable] = format }
             if let policy { values[Lint.Run.Policy.Channel.variable] = policy }
-            if let runner { values["SWIFT_LINTER_RUNNER"] = runner }
-            if let linter { values["SWIFT_LINTER_PATH"] = linter }
             if let bundle { values[Lint.Rule.Bundle.Baked.Channel.variable] = bundle }
-            if let dispatch { values[Lint.Driver.Dispatch.Prebuilt.variable] = dispatch }
             return values
         }
 
@@ -170,55 +154,6 @@ import Testing
             Swift.String(decoding: output.stderr ?? [], as: UTF8.self)
         }
 
-        fileprivate static func expectSARIF(
-            _ output: Process.Output,
-            results expectedResults: Swift.Int,
-            violations expectedViolations: Swift.Int,
-            findings expectedFindings: Swift.Int? = nil
-        ) {
-
-            let expectedFindings = expectedFindings ?? expectedResults
-            let stdout = Self.stdout(output)
-            let stderr = Self.stderr(output)
-            #expect(!stdout.isEmpty)
-            #expect(!stdout.contains("active rules"))
-            #expect(!stdout.contains("files linted"))
-            #expect(!stdout.contains("violations"))
-            #expect(stderr.contains("active rules"))
-            #expect(stderr.contains("1 file linted"))
-            #expect(
-                stderr.contains(
-                    expectedViolations == 1
-                        ? "1 violation"
-                        : "\(expectedViolations) violations"
-                )
-            )
-            #expect(
-                stderr.contains(
-                    expectedFindings == 1
-                        ? "1 finding"
-                        : "\(expectedFindings) findings"
-                )
-            )
-
-            let document: JSON
-            do throws(JSON.Error) {
-                document = try JSON.parse(stdout)
-            } catch {
-                Issue.record("stdout was not one valid JSON document: \(error)\n\(stdout)")
-                return
-            }
-            let results = document.runs[0].results.array
-            #expect(Swift.String(document.version) == "2.1.0")
-            #expect(results?.count == expectedResults)
-            #expect(results?.count == expectedFindings)
-            if expectedResults == 1 {
-                #expect(Swift.String(results?[0].ruleId) == "report format fixture")
-                #expect(Swift.String(results?[0].level) == "error")
-                #expect(Swift.String(results?[0].message.text) == "fixture rule fired")
-            }
-        }
-
         fileprivate static func requireBuilt(_ name: Swift.String) -> Swift.String? {
             guard let path = built(name) else {
                 Issue.record(Comment(rawValue: missing(name)))
@@ -237,161 +172,6 @@ import Testing
     }
 
     extension Lint.Reporter.Format.`Process Integration` {
-        @Test
-        func `Direct CLI emits one empty SARIF document and keeps its summary on stderr`() {
-            guard
-                let cli = `Lint.Reporter.Format Tests`.Test.Executable.product(
-                    `Lint.Reporter.Format Tests`.Test.Executable.cli,
-                    variable: "SWIFT_LINTER_TEST_CLI"
-                )
-            else {
-                Issue.record(
-                    Comment(
-                        rawValue: `Lint.Reporter.Format Tests`.Test.Executable.missing(
-                            `Lint.Reporter.Format Tests`.Test.Executable.cli
-                        )
-                    )
-                )
-                return
-            }
-            guard
-                let output = `Lint.Reporter.Format Tests`.Test.Executable.run(
-                    cli,
-                    arguments: [
-                        "--format", "sarif",
-                        "--exit-policy", "strict",
-                        `Lint.Reporter.Format Tests`.Test.Executable.fixture("report-format-direct"),
-                    ],
-                    environment: `Lint.Reporter.Format Tests`.Test.Executable.environment()
-                )
-            else { return }
-            #expect(output.status == .exited(code: 0))
-            `Lint.Reporter.Format Tests`.Test.Executable.expectSARIF(
-                output,
-                results: 0,
-                violations: 0
-            )
-        }
-
-        @Test
-        func `Nested package preserves SARIF and strict exit through its spawned executable`() {
-            guard
-                let cli = `Lint.Reporter.Format Tests`.Test.Executable.product(
-                    `Lint.Reporter.Format Tests`.Test.Executable.cli,
-                    variable: "SWIFT_LINTER_TEST_CLI"
-                )
-            else {
-                Issue.record(
-                    Comment(
-                        rawValue: `Lint.Reporter.Format Tests`.Test.Executable.missing("swift-linter")
-                    )
-                )
-                return
-            }
-            guard
-                let runner = `Lint.Reporter.Format Tests`.Test.Executable.requireBuilt(
-                    `Lint.Reporter.Format Tests`.Test.Executable.runner
-                )
-            else { return }
-            guard
-                let output = `Lint.Reporter.Format Tests`.Test.Executable.run(
-                    cli,
-                    arguments: [
-                        "--format", "sarif",
-                        "--exit-policy", "strict",
-                        `Lint.Reporter.Format Tests`.Test.Executable.fixture("report-format-nested"),
-                    ],
-                    environment: `Lint.Reporter.Format Tests`.Test.Executable.environment(
-                        bundle: "alpha",
-                        dispatch: runner
-                    )
-                )
-            else { return }
-            #expect(output.status == .exited(code: 1))
-            `Lint.Reporter.Format Tests`.Test.Executable.expectSARIF(
-                output,
-                results: 1,
-                violations: 1
-            )
-        }
-
-        @Test
-        func `Eval fallback preserves SARIF and strict exit through its generated executable`() {
-            guard
-                let cli = `Lint.Reporter.Format Tests`.Test.Executable.product(
-                    `Lint.Reporter.Format Tests`.Test.Executable.cli,
-                    variable: "SWIFT_LINTER_TEST_CLI"
-                )
-            else {
-                Issue.record(
-                    Comment(
-                        rawValue: `Lint.Reporter.Format Tests`.Test.Executable.missing("swift-linter")
-                    )
-                )
-                return
-            }
-            guard
-                let runner = `Lint.Reporter.Format Tests`.Test.Executable.requireBuilt(
-                    `Lint.Reporter.Format Tests`.Test.Executable.runner
-                )
-            else { return }
-            guard
-                let output = `Lint.Reporter.Format Tests`.Test.Executable.run(
-                    cli,
-                    arguments: [
-                        "--format", "sarif",
-                        "--exit-policy", "strict",
-                        `Lint.Reporter.Format Tests`.Test.Executable.fixture("report-format-eval"),
-                    ],
-                    environment: `Lint.Reporter.Format Tests`.Test.Executable.environment(
-                        linter: `Lint.Reporter.Format Tests`.Test.Executable.root(),
-                        bundle: "alpha",
-                        dispatch: runner
-                    )
-                )
-            else { return }
-            #expect(output.status == .exited(code: 1))
-            `Lint.Reporter.Format Tests`.Test.Executable.expectSARIF(
-                output,
-                results: 1,
-                violations: 1
-            )
-        }
-
-        @Test
-        func `Prebuilt runner preserves SARIF and strict exit through the provisioned binary`() {
-            guard
-                let cli = `Lint.Reporter.Format Tests`.Test.Executable.product(
-                    `Lint.Reporter.Format Tests`.Test.Executable.cli,
-                    variable: "SWIFT_LINTER_TEST_CLI"
-                ),
-                let runner = `Lint.Reporter.Format Tests`.Test.Executable.product(
-                    `Lint.Reporter.Format Tests`.Test.Executable.runner,
-                    variable: "SWIFT_LINTER_TEST_RUNNER"
-                )
-            else {
-                Issue.record("swift-linter or swift-linter-report-fixture executable not found")
-                return
-            }
-            guard
-                let output = `Lint.Reporter.Format Tests`.Test.Executable.run(
-                    cli,
-                    arguments: [
-                        "--format", "sarif",
-                        "--exit-policy", "strict",
-                        `Lint.Reporter.Format Tests`.Test.Executable.fixture("report-format-runner"),
-                    ],
-                    environment: `Lint.Reporter.Format Tests`.Test.Executable.environment(runner: runner)
-                )
-            else { return }
-            #expect(output.status == .exited(code: 1))
-            `Lint.Reporter.Format Tests`.Test.Executable.expectSARIF(
-                output,
-                results: 1,
-                violations: 1
-            )
-        }
-
         @Test
         func `Unset format remains byte identical to explicit text in a configured executable`() {
             guard
@@ -482,73 +262,6 @@ import Testing
         }
 
         @Test
-        func `Unresolvable manifest dependencies exit nonzero instead of linting with zero rules`() {
-            guard
-                let cli = `Lint.Reporter.Format Tests`.Test.Executable.product(
-                    `Lint.Reporter.Format Tests`.Test.Executable.cli,
-                    variable: "SWIFT_LINTER_TEST_CLI"
-                )
-            else {
-                Issue.record(
-                    Comment(
-                        rawValue: `Lint.Reporter.Format Tests`.Test.Executable.missing("swift-linter")
-                    )
-                )
-                return
-            }
-            defer { `Lint.Reporter.Format Tests`.Test.Executable.discardScratch(of: "manifest-unresolvable") }
-            guard
-                let output = `Lint.Reporter.Format Tests`.Test.Executable.run(
-                    cli,
-                    arguments: [
-                        `Lint.Reporter.Format Tests`.Test.Executable.fixture("manifest-unresolvable")
-                    ],
-                    environment: `Lint.Reporter.Format Tests`.Test.Executable.environment(
-                        linter: "/nonexistent-swift-linter-workspace/swift-linter"
-                    )
-                )
-            else { return }
-            let stderr = `Lint.Reporter.Format Tests`.Test.Executable.stderr(output)
-            #expect(output.status == .exited(code: 1))
-            #expect(output.stdout?.isEmpty == true)
-            #expect(stderr.contains("[swift-linter] error: manifest resolution failed:"))
-            #expect(!stderr.contains("0 active rules"))
-        }
-
-        @Test
-        func `An unset linter path exits nonzero instead of linting with zero rules`() {
-            guard
-                let cli = `Lint.Reporter.Format Tests`.Test.Executable.product(
-                    `Lint.Reporter.Format Tests`.Test.Executable.cli,
-                    variable: "SWIFT_LINTER_TEST_CLI"
-                )
-            else {
-                Issue.record(
-                    Comment(
-                        rawValue: `Lint.Reporter.Format Tests`.Test.Executable.missing("swift-linter")
-                    )
-                )
-                return
-            }
-            defer { `Lint.Reporter.Format Tests`.Test.Executable.discardScratch(of: "manifest-unresolvable") }
-            guard
-                let output = `Lint.Reporter.Format Tests`.Test.Executable.run(
-                    cli,
-                    arguments: [
-                        `Lint.Reporter.Format Tests`.Test.Executable.fixture("manifest-unresolvable")
-                    ],
-                    environment: `Lint.Reporter.Format Tests`.Test.Executable.environment()
-                )
-            else { return }
-            let stderr = `Lint.Reporter.Format Tests`.Test.Executable.stderr(output)
-            #expect(output.status == .exited(code: 1))
-            #expect(output.stdout?.isEmpty == true)
-            #expect(stderr.contains("[swift-linter] error: manifest resolution failed:"))
-            #expect(stderr.contains("SWIFT_LINTER_PATH"))
-            #expect(!stderr.contains("0 active rules"))
-        }
-
-        @Test
         func `Invalid control catalog exits nonzero with a visible stderr diagnostic and no stdout`() {
             guard
                 let runner = `Lint.Reporter.Format Tests`.Test.Executable.product(
@@ -595,112 +308,6 @@ import Testing
                     ) == nil
                 )
             }
-        }
-
-        @Test(arguments: ["report-format-nested", "report-format-eval"])
-        func `An unresolvable dispatch executable fails closed without building the package`(
-            fixture: Swift.String
-        ) {
-            guard
-                let cli = `Lint.Reporter.Format Tests`.Test.Executable.product(
-                    `Lint.Reporter.Format Tests`.Test.Executable.cli,
-                    variable: "SWIFT_LINTER_TEST_CLI"
-                )
-            else {
-                Issue.record(
-                    Comment(
-                        rawValue: `Lint.Reporter.Format Tests`.Test.Executable.missing("swift-linter")
-                    )
-                )
-                return
-            }
-            let absent =
-                "\(`Lint.Reporter.Format Tests`.Test.Executable.root())/.build/swift-linter-absent-dispatch-fixture"
-            guard
-                let output = `Lint.Reporter.Format Tests`.Test.Executable.run(
-                    cli,
-                    arguments: [
-                        "--format", "sarif",
-                        "--exit-policy", "strict",
-                        `Lint.Reporter.Format Tests`.Test.Executable.fixture(fixture),
-                    ],
-                    environment: `Lint.Reporter.Format Tests`.Test.Executable.environment(
-                        linter: `Lint.Reporter.Format Tests`.Test.Executable.root(),
-                        bundle: "alpha",
-                        dispatch: absent
-                    ),
-                    timeout: .seconds(60)
-                )
-            else { return }
-            let stderr = `Lint.Reporter.Format Tests`.Test.Executable.stderr(output)
-            #expect(output.status == .exited(code: 1))
-            #expect(output.stdout?.isEmpty == true)
-            #expect(stderr.contains("dispatch failed"))
-            #expect(stderr.contains(absent))
-            #expect(!stderr.contains("active rules"))
-        }
-    }
-
-    extension Lint.Reporter.Format.`Process Integration` {
-        fileprivate typealias Executable = `Lint.Reporter.Format Tests`.Test.Executable
-
-        fileprivate static func cli() -> Swift.String? {
-            guard let cli = Executable.product(Executable.cli, variable: "SWIFT_LINTER_TEST_CLI") else {
-                Issue.record(Comment(rawValue: Executable.missing(Executable.cli)))
-                return nil
-            }
-            return cli
-        }
-
-        @Test
-        func `A bad argument exits with the usage code`() {
-            guard let cli = Self.cli() else { return }
-            guard
-                let output = Executable.run(
-                    cli,
-                    arguments: ["--format", "checkstyle", Executable.fixture("report-format-direct")],
-                    environment: Executable.environment()
-                )
-            else { return }
-            #expect(output.status == .exited(code: 64))
-            #expect(!Executable.stderr(output).contains("active rules"))
-        }
-
-        @Test
-        func `A local runner with a Lint.swift path exits with the usage code`() {
-            guard let cli = Self.cli() else { return }
-            guard
-                let output = Executable.run(
-                    cli,
-                    arguments: [
-                        "--local-runner", "/nonexistent-runner",
-                        "--lint-swift-path", "/nonexistent/Lint.swift",
-                        Executable.fixture("report-format-direct"),
-                    ],
-                    environment: Executable.environment()
-                )
-            else { return }
-            #expect(output.status == .exited(code: 64))
-            #expect(Executable.stderr(output).contains("cannot be combined with --lint-swift-path"))
-        }
-
-        @Test
-        func `A failing child passes its exit code through`() {
-            guard let cli = Self.cli() else { return }
-            guard let child = Executable.requireBuilt("swift-linter-exit-fixture") else { return }
-            guard
-                let output = Executable.run(
-                    cli,
-                    arguments: [Executable.fixture("report-format-nested")],
-                    environment: Executable.environment(
-                        linter: Executable.root(),
-                        bundle: "alpha",
-                        dispatch: child
-                    ),
-                    timeout: .seconds(60)
-                )
-            else { return }
-            #expect(output.status == .exited(code: 3))
         }
     }
 
