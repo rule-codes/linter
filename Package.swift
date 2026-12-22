@@ -59,6 +59,7 @@ let package = Package(
             traits: ["Terminal"]
         ),
         .package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main", traits: ["Terminal"]),
+        .package(url: "https://github.com/rule-codes/uri", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/environment", branch: "main"),
         .package(url: "https://github.com/rule-codes/file-system", branch: "main", traits: ["Glob"]),
@@ -71,6 +72,7 @@ let package = Package(
             branch: "main"
         ),
         .package(url: "https://github.com/rule-codes/process", branch: "main"),
+        .package(url: "https://github.com/swiftlang/swift-syntax.git", "604.0.0"..<"605.0.0"),
     ],
     targets: [
         .target(
@@ -116,6 +118,7 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Lint", package: "lint"),
                 .product(name: "JSON", package: "json"),
+                .product(name: "File System", package: "file-system"),
             ]
         ),
         .target(
@@ -130,6 +133,8 @@ let package = Package(
                 .product(name: "File System", package: "file-system"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "Path", package: "path"),
+                .product(name: "Package Manager Model", package: "package-manager"),
+                .product(name: "URI", package: "uri"),
                 .product(name: "Process", package: "process"),
                 .product(
                     name: "Standard Library Extensions",
@@ -177,6 +182,7 @@ let package = Package(
                 .target(name: "Linter"),
                 .target(name: "Linter Reporter Text"),
                 .target(name: "Linter Reporter SARIF"),
+                .target(name: "Linter Reporter Structured"),
                 .product(name: "Environment", package: "environment"),
                 .product(name: "Kernel", package: "kernel"),
                 .product(name: "Lint", package: "lint"),
@@ -188,6 +194,8 @@ let package = Package(
                 .product(name: "Manifest Executable", package: "manifest-executable"),
                 .product(name: "Package Manager Model", package: "package-manager"),
                 .product(name: "Path", package: "path"),
+                .product(name: "SwiftParser", package: "swift-syntax"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
             ]
         ),
     ],
