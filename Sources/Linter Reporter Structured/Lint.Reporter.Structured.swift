@@ -121,7 +121,7 @@ extension Lint.Reporter.Structured {
             fields.append(("filePath", JSON(stringLiteral: path)))
         }
         if let visibility = finding.visibility {
-            fields.append(("visibility", JSON(stringLiteral: visibility.rawValue)))
+            fields.append(("visibility", JSON(stringLiteral: visibility.token)))
         }
         return JSON.object(fields)
     }

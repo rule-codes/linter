@@ -88,12 +88,10 @@ extension Lint.Reporter.SARIF {
             ),
         ]
         if let visibility = finding.visibility {
-
-            let token: Swift.String = visibility.rawValue
             fields.append(
                 (
                     "properties",
-                    ["visibility": JSON(stringLiteral: token)] as JSON
+                    ["visibility": JSON(stringLiteral: visibility.token)] as JSON
                 )
             )
         }
