@@ -118,7 +118,7 @@ extension Lint.Reporter.Structured {
             ("column", JSON(integerLiteral: Int(bitPattern: record.location.column))),
         ]
         if let path = record.location.file.path {
-            fields.append(("filePath", JSON(stringLiteral: path)))
+            fields.append(("filePath", JSON(stringLiteral: path.string)))
         }
         if let visibility = finding.visibility {
             fields.append(("visibility", JSON(stringLiteral: visibility.token)))

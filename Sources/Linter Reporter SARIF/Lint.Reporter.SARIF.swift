@@ -63,7 +63,7 @@ extension Lint.Reporter.SARIF {
 
     static func result(for finding: Lint.Finding) -> JSON {
         let record = finding.record
-        let pathOrID = record.location.file.path ?? record.location.file.id
+        let pathOrID = record.location.file.path?.string ?? record.location.file.id
         var fields: [(Swift.String, JSON)] = [
             ("ruleId", JSON(stringLiteral: record.identifier)),
             ("level", JSON(stringLiteral: level(for: record.severity))),
