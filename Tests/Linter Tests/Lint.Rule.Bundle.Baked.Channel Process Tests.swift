@@ -12,6 +12,13 @@ import Testing
 
 #if canImport(Darwin) || canImport(Glibc)
 
+    enum `Lint.Rule.Bundle.Baked.Channel Tests` {}
+
+    extension `Lint.Rule.Bundle.Baked.Channel Tests` {
+        @Suite(.serialized)
+        struct Test {}
+    }
+
     extension `Lint.Rule.Bundle.Baked.Channel Tests`.Test {
         @Suite
         struct Process {

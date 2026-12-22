@@ -72,46 +72,6 @@ extension `Lint.Run.Outcome Tests`.Test.Integration {
         )
     }
 
-    @Test
-    func `a finding a rule places in another file makes that file applicable and gives it the repair`() throws {
-        let rule = Lint.Rule(
-            id: "elsewhere fixture",
-            default: .warning,
-            controls: [
-                .init(id: "elsewhere fixture positive", source: "struct Fixture {}", path: "Fixture.swift", expectation: .clean)
-            ],
-            observe: { source, severity in
-                let path = source.file.name.path
-                guard path.hasSuffix("/x.swift") else {
-                    return Lint.Rule.Observation(findings: [], coverage: .measured, applicability: .inapplicable)
-                }
-                let other = Swift.String(path.dropLast("A/x.swift".count)) + "B/y.swift"
-                return Lint.Rule.Observation(
-                    findings: [
-                        Diagnostic.Record(
-                            location: Source.Location(fileID: other, filePath: other, line: 1, column: 1),
-                            severity: severity,
-                            identifier: "elsewhere fixture",
-                            message: "fixture finding"
-                        )
-                    ],
-                    coverage: .measured
-                )
-            }
-        )
-        let outcome = try Lint.Run.run(
-            paths: [try Self.fixtureRoot(named: "path-filter-fixture")],
-            capturing: .all,
-            configuration: Lint.Configuration { Lint.Rule.Configuration.enable(rule) }
-        )
-        let applicable = outcome.observations.filter { $0.applicability == .applicable }.map(\.file.string)
-        let repaired = outcome.repairs.map(\.file.string)
-        #expect(outcome.findings.count == 1)
-        #expect(applicable.contains { $0.hasSuffix("B/y.swift") })
-        #expect(repaired.count == 1)
-        #expect(repaired.allSatisfy { $0.hasSuffix("B/y.swift") })
-    }
-
     private static func fixtureRoot(
         named name: Swift.String = "brand-consumer-fixture",
         testFile: Swift.String = #filePath

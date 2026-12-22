@@ -39,7 +39,6 @@ let package = Package(
             branch: "main"
         ),
         .package(url: "https://github.com/rule-codes/git", branch: "main"),
-        .package(url: "https://github.com/rule-codes/text", branch: "main", traits: ["Byte"]),
         .package(
             url: "https://github.com/rule-codes/standard-library-extensions",
             branch: "main"
@@ -66,13 +65,11 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/path", branch: "main"),
         .package(url: "https://github.com/rule-codes/json", branch: "main"),
         .package(url: "https://github.com/rule-codes/kernel", branch: "main"),
-        .package(url: "https://github.com/rule-codes/manifest-executable", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/package-manager",
             branch: "main"
         ),
         .package(url: "https://github.com/rule-codes/process", branch: "main"),
-        .package(url: "https://github.com/swiftlang/swift-syntax.git", "604.0.0"..<"605.0.0"),
     ],
     targets: [
         .target(
@@ -187,15 +184,9 @@ let package = Package(
                 .product(name: "Kernel", package: "kernel"),
                 .product(name: "Lint", package: "lint"),
                 .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Text", package: "text"),
                 .product(name: "File System", package: "file-system"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "Process", package: "process"),
-                .product(name: "Manifest Executable", package: "manifest-executable"),
-                .product(name: "Package Manager Model", package: "package-manager"),
-                .product(name: "Path", package: "path"),
-                .product(name: "SwiftParser", package: "swift-syntax"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
             ]
         ),
     ],
