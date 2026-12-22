@@ -172,9 +172,10 @@ extension `Lint.File.Single Tests`.Test.Eval.Unit {
         )
         #expect(extracted.isEmpty)
 
-        let linter = try Lint.File.Single.Eval.linterDependency(path: root)
+        let identified = try File.Path(root)
+        let linter = try Lint.File.Single.Eval.linterDependency(path: Path::Path(validating: root))
         #expect(linter.source == .path(try Path::Path(validating: root)))
-        #expect(linter.name == Package.Name(Lint.File.Single.Eval.pathIdentity(root)))
+        #expect(linter.name == Package.Name(Lint.File.Single.Eval.pathIdentity(identified)))
         #expect(linter.products == ["Linter"])
 
         let configuration = Lint.File.Single.Eval.configuration(
@@ -188,7 +189,7 @@ extension `Lint.File.Single Tests`.Test.Eval.Unit {
         #expect(configuration.name == "Lint Eval")
         #expect(configuration.dependencies.count == 1)
         #expect(configuration.dependencies.first?.source == .path(try Path::Path(validating: root)))
-        #expect(configuration.dependencies.first?.name == Package.Name(Lint.File.Single.Eval.pathIdentity(root)))
+        #expect(configuration.dependencies.first?.name == Package.Name(Lint.File.Single.Eval.pathIdentity(identified)))
         #expect(configuration.dependencies.first?.products == ["Linter"])
         #expect(configuration.platforms == [".macOS(.v27)"])
         #expect(configuration.swiftLanguageModes == [".v6"])
@@ -206,7 +207,7 @@ extension `Lint.File.Single Tests`.Test.Eval.Unit {
 
     @Test
     func `Without a linter path the eval manifest depends on the published engine`() throws {
-        let linter = try Lint.File.Single.Eval.linterDependency(path: nil)
+        let linter = Lint.File.Single.Eval.linterDependency(path: nil)
         #expect(linter.name == "linter")
         #expect(linter.products == ["Linter"])
         #expect(linter.source != .path(try Path::Path(validating: Self.root())))
@@ -250,6 +251,8 @@ extension `Lint.File.Single Tests`.Test.Eval.Unit {
     func `a path dependency is named by its directory, as SwiftPM identifies it`() {
         #expect(Lint.File.Single.Eval.pathIdentity("/work/swift-linter") == "swift-linter")
         #expect(Lint.File.Single.Eval.pathIdentity("/tmp/engine-checkout/") == "engine-checkout")
-        #expect(Lint.File.Single.Eval.pathIdentity("D:\\a\\swift-linter\\swift-linter") == "swift-linter")
+        #if os(Windows)
+            #expect(Lint.File.Single.Eval.pathIdentity("D:\\a\\swift-linter\\swift-linter") == "swift-linter")
+        #endif
     }
 }

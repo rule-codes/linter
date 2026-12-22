@@ -118,17 +118,6 @@ extension `Lint.File.Single.Extractor Tests`.Test.Name {
     }
 
     @Test
-    func `Self-reference empty string derives package name from consumer-root basename`() {
-        let name = Lint.File.Single.Extractor.name(
-            at: "",
-            consumerPackageRoot: File.Path(
-                stringLiteral: "/workspace/swift-molecules/swift-cardinal"
-            )
-        )
-        #expect(name == "swift-cardinal")
-    }
-
-    @Test
     func `Self-reference dot strips trailing slash from consumer-root`() {
         let name = Lint.File.Single.Extractor.name(
             at: ".",

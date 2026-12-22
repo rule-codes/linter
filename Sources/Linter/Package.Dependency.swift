@@ -1,3 +1,4 @@
+public import Git
 public import IETF_RFC_3986
 public import Package_Manager_Model
 public import Path
@@ -58,7 +59,7 @@ extension Package.Dependency {
     @inlinable
     public static func package(
         url: URI,
-        branch: Swift.String,
+        branch: Git.Branch,
         products: [Package.Product.Name]
     ) -> Package.Dependency {
         var name: Swift.String = url.value.split(separator: "/").last.map(Swift.String.init) ?? url.value
@@ -66,7 +67,7 @@ extension Package.Dependency {
             name.removeLast(4)
         }
         return Package.Dependency(
-            source: .url(url, .branch(branch)),
+            source: .url(url, .branch(branch.rawValue)),
             name: Package.Name(_unchecked: name),
             products: products
         )

@@ -4,18 +4,15 @@ public import Lint
 
 extension Lint {
     public struct Profile: Sendable {
-        public let revision: Swift.String
         public let bundle: Lint.Rule.Bundle.Baked
         public let rules: [Lint.Rule.ID]
         public let applicability: [Applicability]
 
         public init(
-            revision: Swift.String,
             bundle: Lint.Rule.Bundle.Baked,
             rules: [Lint.Rule.ID],
             applicability: [Applicability] = []
         ) throws(Error) {
-            guard !revision.isEmpty else { throw .malformed("empty revision") }
             guard !rules.isEmpty else { throw .rules("zero rules") }
             guard Set(rules).count == rules.count else { throw .rules("duplicate rules") }
             guard Set(applicability.map(\.rule)).count == applicability.count else {
@@ -25,7 +22,6 @@ extension Lint {
             guard applicability.allSatisfy({ ruleSet.contains($0.rule) }) else {
                 throw .rules("applicability names a rule outside the profile")
             }
-            self.revision = revision
             self.bundle = bundle
             self.rules = rules
             self.applicability = applicability.sorted {
@@ -55,12 +51,11 @@ extension Lint.Profile {
             throw .malformed("\(error)")
         }
         guard let object = document.dictionary else { throw .malformed("expected object") }
-        guard let schema = object["schema"], let revision = object["revision"],
+        guard let schema = object["schema"],
             let bundle = object["bundle"], let rules = object["rules"],
             let applicability = object["applicability"]
         else { throw .malformed("missing required field") }
         let decodedSchema: Swift.Int
-        let decodedRevision: Swift.String
         let decodedBundle: Swift.String
         let decodedRules: [Swift.String]
         let decodedApplicability:
@@ -70,7 +65,6 @@ extension Lint.Profile {
             )]
         do throws(JSON.Error) {
             decodedSchema = try Swift.Int(json: schema)
-            decodedRevision = try Swift.String(json: revision)
             decodedBundle = try Swift.String(json: bundle)
             decodedRules = try [Swift.String](json: rules)
             decodedApplicability = try [JSON](json: applicability).map {
@@ -131,7 +125,6 @@ extension Lint.Profile {
             )
         }
         return try Self(
-            revision: decodedRevision,
             bundle: baked,
             rules: ruleIDs,
             applicability: applications

@@ -20,7 +20,6 @@ extension `Lint.Profile Tests`.Test.Unit {
         let known = Self.rule("known")
         let other = Self.rule("other")
         let profile = try Lint.Profile(
-            revision: "revision",
             bundle: "gamma",
             rules: [known.rule.id, other.rule.id]
         )
@@ -123,14 +122,13 @@ extension `Lint.Profile Tests`.Test.`Edge Case` {
     @Test
     func `explicit profile refuses zero rules`() {
         #expect(throws: Lint.Profile.Error.self) {
-            try Lint.Profile(revision: "revision", bundle: "gamma", rules: [])
+            try Lint.Profile(bundle: "gamma", rules: [])
         }
     }
 
     @Test
     func `explicit profile refuses unknown rules`() throws {
         let profile = try Lint.Profile(
-            revision: "revision",
             bundle: "gamma",
             rules: [.init("unknown")]
         )
@@ -145,7 +143,6 @@ extension `Lint.Profile Tests`.Test.`Edge Case` {
         let known = `Lint.Profile Tests`.Test.Unit.rule("known")
         let other = `Lint.Profile Tests`.Test.Unit.rule("other")
         let profile = try Lint.Profile(
-            revision: "revision",
             bundle: "gamma",
             rules: [known.rule.id]
         )
@@ -184,7 +181,6 @@ extension `Lint.Profile Tests`.Test.Unit {
     @Test
     func `a profile for another bundle than the requested one is rejected`() throws {
         let profile = try Lint.Profile(
-            revision: "revision",
             bundle: "alpha",
             rules: [Self.rule("known").rule.id]
         )
@@ -199,7 +195,6 @@ extension `Lint.Profile Tests`.Test.Unit {
     @Test
     func `a profile for the requested bundle is accepted`() throws {
         let profile = try Lint.Profile(
-            revision: "revision",
             bundle: "alpha",
             rules: [Self.rule("known").rule.id]
         )
@@ -209,7 +204,6 @@ extension `Lint.Profile Tests`.Test.Unit {
     @Test
     func `an unrequested bundle keeps the profile's own bundle`() throws {
         let profile = try Lint.Profile(
-            revision: "revision",
             bundle: "beta",
             rules: [Self.rule("known").rule.id]
         )

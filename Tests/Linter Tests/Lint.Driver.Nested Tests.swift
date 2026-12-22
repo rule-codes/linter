@@ -71,7 +71,7 @@ extension `Lint.Driver.Nested Tests` {
 
             try Lint.Driver.Nested.invalidateStaleResolution(
                 consumerPackageRoot: root.string,
-                lintPackagePath: lintDirectory.string
+                lintPackagePath: lintDirectory
             )
 
             #expect(!File(resolvedManifestPath).stat.exists)
@@ -95,7 +95,7 @@ extension `Lint.Driver.Nested Tests` {
 
             try Lint.Driver.Nested.invalidateStaleResolution(
                 consumerPackageRoot: root.string,
-                lintPackagePath: lintDirectory.string
+                lintPackagePath: lintDirectory
             )
 
             #expect(!File(resolvedManifestPath).stat.exists)
@@ -117,7 +117,7 @@ extension `Lint.Driver.Nested Tests` {
 
             try Lint.Driver.Nested.invalidateStaleResolution(
                 consumerPackageRoot: root.string,
-                lintPackagePath: lintDirectory.string
+                lintPackagePath: lintDirectory
             )
 
             #expect(File(unrelatedArtifact).stat.exists)
@@ -132,7 +132,7 @@ extension `Lint.Driver.Nested Tests` {
 
             try Lint.Driver.Nested.invalidateStaleResolution(
                 consumerPackageRoot: root.string,
-                lintPackagePath: lintDirectory.string
+                lintPackagePath: lintDirectory
             )
         }
 
@@ -149,11 +149,11 @@ extension `Lint.Driver.Nested Tests` {
 
             try Lint.Driver.Nested.invalidateStaleResolution(
                 consumerPackageRoot: root.string,
-                lintPackagePath: lintDirectory.string
+                lintPackagePath: lintDirectory
             )
             try Lint.Driver.Nested.invalidateStaleResolution(
                 consumerPackageRoot: root.string,
-                lintPackagePath: lintDirectory.string
+                lintPackagePath: lintDirectory
             )
 
             #expect(!File(lintDirectory / "Package.resolved").stat.exists)

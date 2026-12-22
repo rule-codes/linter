@@ -42,6 +42,7 @@ let package = Package(
             url: "https://github.com/rule-codes/lint",
             branch: "main"
         ),
+        .package(url: "https://github.com/rule-codes/git", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/text", branch: "main", traits: ["Byte"]),
         .package(
@@ -133,6 +134,7 @@ let package = Package(
         .target(
             name: "Linter",
             dependencies: [
+                .product(name: "Git", package: "git"),
                 .product(name: "Lint", package: "lint"),
                 .target(name: "Linter Reporter Text"),
                 .target(name: "Linter Reporter SARIF"),
