@@ -203,3 +203,44 @@ extension `Lint.Run.Outcome Tests`.Test.Integration {
         #expect(line.contains("4 findings"))
     }
 }
+
+extension `Lint.Run.Outcome Tests`.Test.Unit {
+    @Test
+    func `Structured report lists suppressed findings and every kind of repair edit`() throws {
+        let finding = Lint.Finding(
+            record: Diagnostic.Record(
+                location: Source.Location(fileID: "Module/Foo.swift", line: 10, column: 5),
+                severity: .warning,
+                identifier: "suppressed fixture",
+                message: "fixture message"
+            )
+        )
+        let outcome = Lint.Run.Outcome(
+            suppressed: [finding],
+            repairs: [
+                Lint.Run.Repair.Proposal(
+                    file: File.Path("Sources/Foo.swift"),
+                    rule: "repair fixture",
+                    proposal: .edits([
+                        .rewrite(path: "Rewritten.swift", contents: "let a = 0"),
+                        .create(path: "Created.swift", contents: "let b = 0"),
+                        .move(from: "Old.swift", to: "New.swift"),
+                        .delete(path: "Deleted.swift"),
+                    ])
+                )
+            ]
+        )
+        let document = try JSON.parse(Lint.Reporter.Structured.report(for: outcome))
+
+        #expect(document.suppressions.array?.count == 1)
+        let edits = document.repairProposals[0].proposal.edits
+        #expect(edits.array?.count == 4)
+        #expect(Swift.String(edits[0].operation) == "rewrite")
+        #expect(Swift.String(edits[0].contents) == "let a = 0")
+        #expect(Swift.String(edits[1].operation) == "create")
+        #expect(Swift.String(edits[1].path) == "Created.swift")
+        #expect(Swift.String(edits[2].from) == "Old.swift")
+        #expect(Swift.String(edits[2].to) == "New.swift")
+        #expect(Swift.String(edits[3].operation) == "delete")
+    }
+}

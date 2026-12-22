@@ -210,3 +210,21 @@ extension `Lint.Profile Tests`.Test.Unit {
         #expect(try profile.bound(to: nil).bundle == "beta")
     }
 }
+
+extension `Lint.Profile Tests`.Test.`Edge Case` {
+    @Test
+    func `applicability and its excluded targets are kept in a stable order`() throws {
+        let zeta = try Lint.Profile.Target("Zeta", sourceRoot: "Sources/Zeta/")
+        let alpha = try Lint.Profile.Target("Alpha", sourceRoot: "Sources/Alpha/")
+        let applicability = try Lint.Profile.Applicability(rule: "zeta", excludedTargets: [zeta, alpha])
+        #expect(applicability.excludedTargets == [alpha, zeta])
+
+        let other = try Lint.Profile.Applicability(rule: "alpha", excludedTargets: [zeta])
+        let profile = try Lint.Profile(
+            bundle: "gamma",
+            rules: ["zeta", "alpha"],
+            applicability: [applicability, other]
+        )
+        #expect(profile.applicability.map(\.rule) == ["alpha", "zeta"])
+    }
+}

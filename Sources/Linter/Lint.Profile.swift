@@ -165,3 +165,6 @@ extension Lint.Profile {
         )
     }
 }
+
+extension Lint.Profile: Swift.Equatable {}
+extension Lint.Profile: Swift.Hashable {}

@@ -394,6 +394,17 @@ import Testing
         }
 
         @Test
+        func `The inventory names every baked bundle and its rules, without a bundle channel`() {
+            guard let output = runPopulated(["--inventory"], bundle: nil) else { return }
+            #expect(output.status == .exited(code: 0))
+            let stdout = Executable.stdout(output)
+            for token in ["alpha", "beta", "gamma"] {
+                #expect(stdout.contains("\"bundle\": \"\(token)\"") || stdout.contains("\"bundle\":\"\(token)\""))
+                #expect(stdout.contains("bundle fixture \(token)"))
+            }
+        }
+
+        @Test
         func `An unknown leading option exits nonzero before linting`() {
             guard let profile = Self.alphaProfilePath,
                 let output = runPopulated(

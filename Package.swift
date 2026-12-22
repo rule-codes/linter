@@ -160,6 +160,15 @@ let package = Package(
             path: "Tests/Fixtures/report-format-invalid-executable"
         ),
         .executableTarget(
+            name: "swift-linter-dependencies-fixture",
+            dependencies: [
+                .target(name: "Linter"),
+                .product(name: "Package Manager Model", package: "package-manager"),
+                .product(name: "Path", package: "path"),
+            ],
+            path: "Tests/Fixtures/dependencies-executable"
+        ),
+        .executableTarget(
             name: "swift-linter-bundle-fixture",
             dependencies: [
                 .target(name: "Linter")
@@ -187,6 +196,11 @@ let package = Package(
                 .product(name: "File System", package: "file-system"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "Process", package: "process"),
+                .product(name: "Git", package: "git"),
+                .product(name: "Package Manager Model", package: "package-manager"),
+                .product(name: "Path", package: "path"),
+                .product(name: "URI", package: "uri"),
+                .product(name: "Version", package: "version"),
             ]
         ),
     ],

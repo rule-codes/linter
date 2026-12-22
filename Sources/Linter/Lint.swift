@@ -51,13 +51,13 @@ extension Lint {
         }
         switch command {
         case .inventory:
-            let inventories = bundles.keys.sorted { $0.token < $1.token }.map { bundle in
+            let inventories = bundles.sorted { $0.key.token < $1.key.token }.map { bundle, configurations in
                 JSON.object([
                     ("bundle", JSON(stringLiteral: bundle.token)),
                     (
                         "rules",
                         .array(
-                            (bundles[bundle] ?? []).map(\.rule.id.underlying).sorted().map(
+                            configurations.map(\.rule.id.underlying).sorted().map(
                                 JSON.init(stringLiteral:)
                             )
                         )
@@ -132,7 +132,7 @@ extension Lint {
     }
 
     private static func failLoud(_ message: Swift.String) -> Never {
-        Self.Reporter.Text.emit(error: message, to: Terminal.Stream.stderr.write)
+        Self.Reporter.Text.emit(text: "[Lint] error: \(message)\n", to: Terminal.Stream.stderr.write)
         Process.exit(1)
     }
 
@@ -181,7 +181,11 @@ extension Lint {
                 format.emit(findings: outcome.findings, to: Terminal.Stream.stdout.write)
             }
 
-            let package: Swift.String = consumerPaths.first?.components.last?.string ?? "."
+            let package: Swift.String =
+                switch consumerPaths.first?.components.last {
+                case .some(let component): component.string
+                case .none: "."
+                }
 
             Self.Reporter.Text.emit(
                 summaryFor: package,

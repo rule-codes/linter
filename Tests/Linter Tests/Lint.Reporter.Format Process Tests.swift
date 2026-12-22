@@ -224,6 +224,47 @@ import Testing
         }
 
         @Test
+        func `The SARIF format writes one result for each finding to stdout`() {
+            guard
+                let runner = `Lint.Reporter.Format Tests`.Test.Executable.requireBuilt(
+                    `Lint.Reporter.Format Tests`.Test.Executable.runner
+                ),
+                let output = `Lint.Reporter.Format Tests`.Test.Executable.run(
+                    runner,
+                    arguments: [`Lint.Reporter.Format Tests`.Test.Executable.fixture("report-format-direct")],
+                    environment: `Lint.Reporter.Format Tests`.Test.Executable.environment(
+                        format: Lint.Reporter.Format.Channel.value(.sarif),
+                        bundle: "alpha"
+                    )
+                )
+            else { return }
+            #expect(output.status == .exited(code: 0))
+            let stdout = `Lint.Reporter.Format Tests`.Test.Executable.stdout(output)
+            #expect(stdout.contains("\"2.1.0\""))
+            #expect(stdout.contains("report format fixture"))
+        }
+
+        @Test
+        func `A runner that declares its dependencies lints with the rules it declares`() {
+            guard
+                let runner = `Lint.Reporter.Format Tests`.Test.Executable.requireBuilt(
+                    "swift-linter-dependencies-fixture"
+                ),
+                let output = `Lint.Reporter.Format Tests`.Test.Executable.run(
+                    runner,
+                    arguments: [`Lint.Reporter.Format Tests`.Test.Executable.fixture("report-format-direct")],
+                    environment: `Lint.Reporter.Format Tests`.Test.Executable.environment()
+                )
+            else { return }
+            #expect(output.status == .exited(code: 0))
+            #expect(
+                `Lint.Reporter.Format Tests`.Test.Executable.stdout(output).contains(
+                    "error: dependencies fixture: dependencies fixture fired"
+                )
+            )
+        }
+
+        @Test
         func `Invalid format exits nonzero with a visible stderr diagnostic and no stdout`() {
             guard
                 let runner = `Lint.Reporter.Format Tests`.Test.Executable.product(

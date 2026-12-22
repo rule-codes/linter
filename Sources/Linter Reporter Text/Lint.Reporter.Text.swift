@@ -73,19 +73,6 @@ extension Lint.Reporter.Text {
         Self.write(bytes(of: text), to: write)
     }
 
-    public static func emit(
-        error message: Swift.String,
-        to write: Terminal.Stream.Write
-    ) {
-        let prefix = "[Lint] error: "
-        var buffer = Buffer()
-        buffer.reserveCapacity(prefix.utf8.count + message.utf8.count + 1)
-        append(prefix, to: &buffer)
-        append(message, to: &buffer)
-        append("\n", to: &buffer)
-        Self.write(buffer, to: write)
-    }
-
     public static func report(for findings: [Lint.Finding]) -> Swift.String {
         findings
             .map(line(for:))

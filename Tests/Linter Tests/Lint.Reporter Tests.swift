@@ -96,3 +96,19 @@ extension `Lint.Reporter Tests`.Test.SARIF {
         }
     }
 }
+
+extension `Lint.Reporter Tests`.Test.`Edge Case` {
+    @Test
+    func `a finding without a file path is reported under its file ID`() {
+        let finding = Lint.Finding(
+            record: Diagnostic.Record(
+                location: Source.Location(fileID: "Module/Foo.swift", line: 10, column: 5),
+                severity: .warning,
+                identifier: "fixture rule",
+                message: "fixture message"
+            )
+        )
+        #expect(Lint.Reporter.Text.line(for: finding).hasPrefix("Module/Foo.swift:10:5: "))
+        #expect(Lint.Reporter.SARIF.report(for: [finding]).contains("Module/Foo.swift"))
+    }
+}

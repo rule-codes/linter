@@ -1,5 +1,5 @@
 extension Lint.Profile {
-    public enum Error: Swift.Error, Sendable {
+    public enum Error: Swift.Error {
         case path(Swift.String)
         case read(Swift.String)
         case malformed(Swift.String)
@@ -8,3 +8,6 @@ extension Lint.Profile {
         case rules(Swift.String)
     }
 }
+
+extension Lint.Profile.Error: Swift.Equatable {}
+extension Lint.Profile.Error: Swift.Hashable {}

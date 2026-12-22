@@ -35,3 +35,5 @@ extension Linter.Command {
         }
     }
 }
+
+extension Linter.Command: Swift.Hashable {}
