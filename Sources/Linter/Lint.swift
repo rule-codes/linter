@@ -2,6 +2,7 @@ internal import Cardinal
 internal import File_System
 internal import JSON
 public import Lint
+public import Lint_Place
 internal import Lint_Reporter
 public import Package_Manager_Model
 internal import Process
