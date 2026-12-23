@@ -1,8 +1,8 @@
+internal import Cardinal
 internal import File_System
 internal import JSON
 public import Lint
-internal import Linter_Reporter_Structured
-internal import Linter_Reporter_Text
+internal import Lint_Reporter
 public import Package_Manager_Model
 internal import Process
 internal import Standard_Library_Extensions

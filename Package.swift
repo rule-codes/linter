@@ -15,19 +15,7 @@ let package = Package(
         .library(
             name: "Linter",
             targets: ["Linter"]
-        ),
-        .library(
-            name: "Linter Reporter Text",
-            targets: ["Linter Reporter Text"]
-        ),
-        .library(
-            name: "Linter Reporter SARIF",
-            targets: ["Linter Reporter SARIF"]
-        ),
-        .library(
-            name: "Linter Reporter Structured",
-            targets: ["Linter Reporter Structured"]
-        ),
+        )
     ],
     dependencies: [
         .package(
@@ -36,7 +24,8 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/rule-codes/lint",
-            branch: "main"
+            branch: "main",
+            traits: ["Reporter"]
         ),
         .package(url: "https://github.com/rule-codes/git", branch: "main"),
         .package(
@@ -52,19 +41,12 @@ let package = Package(
             branch: "main",
             traits: ["Parser"]
         ),
-        .package(
-            url: "https://github.com/rule-codes/iso-9945",
-            branch: "main",
-            traits: ["Terminal"]
-        ),
-        .package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main", traits: ["Terminal"]),
         .package(url: "https://github.com/rule-codes/uri", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/environment", branch: "main"),
         .package(url: "https://github.com/rule-codes/file-system", branch: "main", traits: ["Glob"]),
         .package(url: "https://github.com/rule-codes/path", branch: "main"),
         .package(url: "https://github.com/rule-codes/json", branch: "main"),
-        .package(url: "https://github.com/rule-codes/kernel", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/package-manager",
             branch: "main"
@@ -73,60 +55,12 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Linter Reporter Text",
-            dependencies: [
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Lint", package: "lint"),
-                .product(name: "Terminal", package: "terminal"),
-                .product(
-                    name: "ISO 9945 Kernel Terminal",
-                    package: "iso-9945",
-                    condition: .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux])
-                ),
-                .product(
-                    name: "Microsoft Windows 32 Kernel Terminal",
-                    package: "microsoft-windows-32",
-                    condition: .when(platforms: [.windows])
-                ),
-            ]
-        ),
-        .target(
-            name: "Linter Reporter SARIF",
-            dependencies: [
-                .target(name: "Linter Reporter Text"),
-                .product(name: "Lint", package: "lint"),
-                .product(name: "Terminal", package: "terminal"),
-                .product(name: "JSON", package: "json"),
-                .product(
-                    name: "ISO 9945 Kernel Terminal",
-                    package: "iso-9945",
-                    condition: .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux])
-                ),
-                .product(
-                    name: "Microsoft Windows 32 Kernel Terminal",
-                    package: "microsoft-windows-32",
-                    condition: .when(platforms: [.windows])
-                ),
-            ]
-        ),
-        .target(
-            name: "Linter Reporter Structured",
-            dependencies: [
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Lint", package: "lint"),
-                .product(name: "JSON", package: "json"),
-                .product(name: "File System", package: "file-system"),
-            ]
-        ),
-        .target(
             name: "Linter",
             dependencies: [
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Git", package: "git"),
                 .product(name: "Lint", package: "lint"),
-                .target(name: "Linter Reporter Text"),
-                .target(name: "Linter Reporter SARIF"),
-                .target(name: "Linter Reporter Structured"),
-                .product(name: "Environment", package: "environment"),
+                .product(name: "Lint Reporter", package: "lint"),
                 .product(name: "File System", package: "file-system"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "Path", package: "path"),
@@ -186,15 +120,10 @@ let package = Package(
             name: "Linter Tests",
             dependencies: [
                 .target(name: "Linter"),
-                .target(name: "Linter Reporter Text"),
-                .target(name: "Linter Reporter SARIF"),
-                .target(name: "Linter Reporter Structured"),
+                .product(name: "Lint Reporter", package: "lint"),
                 .product(name: "Environment", package: "environment"),
-                .product(name: "Kernel", package: "kernel"),
                 .product(name: "Lint", package: "lint"),
-                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "File System", package: "file-system"),
-                .product(name: "JSON", package: "json"),
                 .product(name: "Process", package: "process"),
                 .product(name: "Git", package: "git"),
                 .product(name: "Package Manager Model", package: "package-manager"),

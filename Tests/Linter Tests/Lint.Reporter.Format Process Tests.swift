@@ -1,6 +1,6 @@
 import Environment
+import Lint_Reporter
 import Linter
-import Linter_Reporter_Text
 import Process
 import Testing
 
@@ -12,11 +12,18 @@ import Testing
 
 #if canImport(Darwin) || canImport(Glibc)
 
-    extension `Lint.Reporter.Format Tests`.Test {
+    enum `Lint.Reporter.Format Process Tests` {}
+
+    extension `Lint.Reporter.Format Process Tests` {
+        @Suite(.serialized)
+        struct Test {}
+    }
+
+    extension `Lint.Reporter.Format Process Tests`.Test {
         fileprivate enum Executable {}
     }
 
-    extension `Lint.Reporter.Format Tests`.Test.Executable {
+    extension `Lint.Reporter.Format Process Tests`.Test.Executable {
         fileprivate static let runner = "swift-linter-report-fixture"
         fileprivate static let invalidRunner = "swift-linter-invalid-control-fixture"
 
@@ -175,35 +182,35 @@ import Testing
         @Test
         func `Unset format remains byte identical to explicit text in a configured executable`() {
             guard
-                let runner = `Lint.Reporter.Format Tests`.Test.Executable.product(
-                    `Lint.Reporter.Format Tests`.Test.Executable.runner,
+                let runner = `Lint.Reporter.Format Process Tests`.Test.Executable.product(
+                    `Lint.Reporter.Format Process Tests`.Test.Executable.runner,
                     variable: "SWIFT_LINTER_TEST_RUNNER"
                 )
             else {
                 Issue.record(
                     Comment(
-                        rawValue: `Lint.Reporter.Format Tests`.Test.Executable.missing(
+                        rawValue: `Lint.Reporter.Format Process Tests`.Test.Executable.missing(
                             "swift-linter-report-fixture"
                         )
                     )
                 )
                 return
             }
-            let arguments = [`Lint.Reporter.Format Tests`.Test.Executable.fixture("report-format-direct")]
+            let arguments = [`Lint.Reporter.Format Process Tests`.Test.Executable.fixture("report-format-direct")]
 
             let alphaBundle = "alpha"
             guard
-                let unset = `Lint.Reporter.Format Tests`.Test.Executable.run(
+                let unset = `Lint.Reporter.Format Process Tests`.Test.Executable.run(
                     runner,
                     arguments: arguments,
-                    environment: `Lint.Reporter.Format Tests`.Test.Executable.environment(
+                    environment: `Lint.Reporter.Format Process Tests`.Test.Executable.environment(
                         bundle: alphaBundle
                     )
                 ),
-                let text = `Lint.Reporter.Format Tests`.Test.Executable.run(
+                let text = `Lint.Reporter.Format Process Tests`.Test.Executable.run(
                     runner,
                     arguments: arguments,
-                    environment: `Lint.Reporter.Format Tests`.Test.Executable.environment(
+                    environment: `Lint.Reporter.Format Process Tests`.Test.Executable.environment(
                         format: Lint.Reporter.Format.Channel.value(.text),
                         bundle: alphaBundle
                     )
@@ -214,32 +221,32 @@ import Testing
             #expect(unset.stdout == text.stdout)
             #expect(unset.stderr == text.stderr)
             #expect(
-                `Lint.Reporter.Format Tests`.Test.Executable.stdout(unset).contains(
+                `Lint.Reporter.Format Process Tests`.Test.Executable.stdout(unset).contains(
                     ":1:1: error: report format fixture: fixture rule fired"
                 )
             )
             #expect(
-                `Lint.Reporter.Format Tests`.Test.Executable.stderr(unset).contains("1 violation")
+                `Lint.Reporter.Format Process Tests`.Test.Executable.stderr(unset).contains("1 violation")
             )
         }
 
         @Test
         func `The SARIF format writes one result for each finding to stdout`() {
             guard
-                let runner = `Lint.Reporter.Format Tests`.Test.Executable.requireBuilt(
-                    `Lint.Reporter.Format Tests`.Test.Executable.runner
+                let runner = `Lint.Reporter.Format Process Tests`.Test.Executable.requireBuilt(
+                    `Lint.Reporter.Format Process Tests`.Test.Executable.runner
                 ),
-                let output = `Lint.Reporter.Format Tests`.Test.Executable.run(
+                let output = `Lint.Reporter.Format Process Tests`.Test.Executable.run(
                     runner,
-                    arguments: [`Lint.Reporter.Format Tests`.Test.Executable.fixture("report-format-direct")],
-                    environment: `Lint.Reporter.Format Tests`.Test.Executable.environment(
+                    arguments: [`Lint.Reporter.Format Process Tests`.Test.Executable.fixture("report-format-direct")],
+                    environment: `Lint.Reporter.Format Process Tests`.Test.Executable.environment(
                         format: Lint.Reporter.Format.Channel.value(.sarif),
                         bundle: "alpha"
                     )
                 )
             else { return }
             #expect(output.status == .exited(code: 0))
-            let stdout = `Lint.Reporter.Format Tests`.Test.Executable.stdout(output)
+            let stdout = `Lint.Reporter.Format Process Tests`.Test.Executable.stdout(output)
             #expect(stdout.contains("\"2.1.0\""))
             #expect(stdout.contains("report format fixture"))
         }
@@ -247,18 +254,18 @@ import Testing
         @Test
         func `A runner that declares its dependencies lints with the rules it declares`() {
             guard
-                let runner = `Lint.Reporter.Format Tests`.Test.Executable.requireBuilt(
+                let runner = `Lint.Reporter.Format Process Tests`.Test.Executable.requireBuilt(
                     "swift-linter-dependencies-fixture"
                 ),
-                let output = `Lint.Reporter.Format Tests`.Test.Executable.run(
+                let output = `Lint.Reporter.Format Process Tests`.Test.Executable.run(
                     runner,
-                    arguments: [`Lint.Reporter.Format Tests`.Test.Executable.fixture("report-format-direct")],
-                    environment: `Lint.Reporter.Format Tests`.Test.Executable.environment()
+                    arguments: [`Lint.Reporter.Format Process Tests`.Test.Executable.fixture("report-format-direct")],
+                    environment: `Lint.Reporter.Format Process Tests`.Test.Executable.environment()
                 )
             else { return }
             #expect(output.status == .exited(code: 0))
             #expect(
-                `Lint.Reporter.Format Tests`.Test.Executable.stdout(output).contains(
+                `Lint.Reporter.Format Process Tests`.Test.Executable.stdout(output).contains(
                     "error: dependencies fixture: dependencies fixture fired"
                 )
             )
@@ -267,14 +274,14 @@ import Testing
         @Test
         func `Invalid format exits nonzero with a visible stderr diagnostic and no stdout`() {
             guard
-                let runner = `Lint.Reporter.Format Tests`.Test.Executable.product(
-                    `Lint.Reporter.Format Tests`.Test.Executable.runner,
+                let runner = `Lint.Reporter.Format Process Tests`.Test.Executable.product(
+                    `Lint.Reporter.Format Process Tests`.Test.Executable.runner,
                     variable: "SWIFT_LINTER_TEST_RUNNER"
                 )
             else {
                 Issue.record(
                     Comment(
-                        rawValue: `Lint.Reporter.Format Tests`.Test.Executable.missing(
+                        rawValue: `Lint.Reporter.Format Process Tests`.Test.Executable.missing(
                             "swift-linter-report-fixture"
                         )
                     )
@@ -282,12 +289,12 @@ import Testing
                 return
             }
             guard
-                let output = `Lint.Reporter.Format Tests`.Test.Executable.run(
+                let output = `Lint.Reporter.Format Process Tests`.Test.Executable.run(
                     runner,
                     arguments: [
-                        `Lint.Reporter.Format Tests`.Test.Executable.fixture("report-format-direct")
+                        `Lint.Reporter.Format Process Tests`.Test.Executable.fixture("report-format-direct")
                     ],
-                    environment: `Lint.Reporter.Format Tests`.Test.Executable.environment(
+                    environment: `Lint.Reporter.Format Process Tests`.Test.Executable.environment(
                         format: "checkstyle",
                         bundle: "alpha"
                     )
@@ -296,7 +303,7 @@ import Testing
             #expect(output.status == .exited(code: 1))
             #expect(output.stdout?.isEmpty == true)
             #expect(
-                `Lint.Reporter.Format Tests`.Test.Executable.stderr(output).contains(
+                `Lint.Reporter.Format Process Tests`.Test.Executable.stderr(output).contains(
                     "[Lint] error: output-format channel:"
                 )
             )
@@ -305,27 +312,27 @@ import Testing
         @Test
         func `Invalid control catalog exits nonzero with a visible stderr diagnostic and no stdout`() {
             guard
-                let runner = `Lint.Reporter.Format Tests`.Test.Executable.product(
-                    `Lint.Reporter.Format Tests`.Test.Executable.invalidRunner,
+                let runner = `Lint.Reporter.Format Process Tests`.Test.Executable.product(
+                    `Lint.Reporter.Format Process Tests`.Test.Executable.invalidRunner,
                     variable: "SWIFT_LINTER_TEST_INVALID_RUNNER"
                 )
             else {
                 Issue.record(
                     Comment(
-                        rawValue: `Lint.Reporter.Format Tests`.Test.Executable.missing(
-                            `Lint.Reporter.Format Tests`.Test.Executable.invalidRunner
+                        rawValue: `Lint.Reporter.Format Process Tests`.Test.Executable.missing(
+                            `Lint.Reporter.Format Process Tests`.Test.Executable.invalidRunner
                         )
                     )
                 )
                 return
             }
             guard
-                let output = `Lint.Reporter.Format Tests`.Test.Executable.run(
+                let output = `Lint.Reporter.Format Process Tests`.Test.Executable.run(
                     runner,
                     arguments: [
-                        `Lint.Reporter.Format Tests`.Test.Executable.fixture("report-format-direct")
+                        `Lint.Reporter.Format Process Tests`.Test.Executable.fixture("report-format-direct")
                     ],
-                    environment: `Lint.Reporter.Format Tests`.Test.Executable.environment(
+                    environment: `Lint.Reporter.Format Process Tests`.Test.Executable.environment(
                         format: Lint.Reporter.Format.Channel.value(.structured),
                         bundle: "alpha"
                     )
@@ -334,7 +341,7 @@ import Testing
             #expect(output.status == .exited(code: 1))
             #expect(output.stdout?.isEmpty == true)
             #expect(
-                `Lint.Reporter.Format Tests`.Test.Executable.stderr(output).contains(
+                `Lint.Reporter.Format Process Tests`.Test.Executable.stderr(output).contains(
                     "[Lint] error: source measurement failed: invalidControlCatalog"
                 )
             )
@@ -344,7 +351,7 @@ import Testing
         func `A missing package-built dispatch executable fails the test instead of skipping`() {
             withKnownIssue {
                 #expect(
-                    `Lint.Reporter.Format Tests`.Test.Executable.requireBuilt(
+                    `Lint.Reporter.Format Process Tests`.Test.Executable.requireBuilt(
                         "swift-linter-absent-dispatch-fixture"
                     ) == nil
                 )
