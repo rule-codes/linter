@@ -8,18 +8,20 @@ public import Version
 extension Package.Dependency {
 
     @usableFromInline
-    static func basename(of text: Swift.String) -> Swift.String {
-        guard let last = text.split(separator: "/").last else { return text }
-        return Swift.String(last)
+    static func basename(of text: Swift.String) -> Swift.Substring {
+        guard let end = text.lastIndex(where: { $0 != "/" }) else { return text[...] }
+        let head = text[...end]
+        guard let slash = head.lastIndex(of: "/") else { return head }
+        return head[head.index(after: slash)...]
     }
 
     @usableFromInline
     static func repository(of url: URI) -> Swift.String {
         var name = basename(of: url.value)
         if name.hasSuffix(".git") {
-            name.removeLast(4)
+            name = name.dropLast(4)
         }
-        return name
+        return Swift.String(name)
     }
 
     @inlinable
@@ -29,7 +31,7 @@ extension Package.Dependency {
     ) -> Package.Dependency {
         Package.Dependency(
             source: .path(path),
-            name: Package.Name(_unchecked: basename(of: path.description)),
+            name: Package.Name(_unchecked: Swift.String(basename(of: path.description))),
             products: products
         )
     }
