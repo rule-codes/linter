@@ -1,6 +1,6 @@
 # linter
 
-Use this package when you want to run syntax-tree lint rules over a Swift package, the kind of rule a regular expression over source text can't express, either from the linter command or from a Lint.swift file at the package root.
+Use this package when you want to run syntax-tree lint rules over a Swift package, the kind of rule a regular expression over source text can't express, from a Lint.swift file at the package root. The command swift-linter, which runs that file, is in rule-codes/linter-cli.
 
 Class: composition.
 
