@@ -29,9 +29,10 @@ extension Package.Dependency {
         path: Path::Path,
         products: [Package.Product.Name]
     ) -> Package.Dependency {
-        Package.Dependency(
+        let last = Path::Path.Components(path).last ?? path
+        return Package.Dependency(
             source: .path(path),
-            name: Package.Name(_unchecked: Swift.String(basename(of: path.description))),
+            name: Package.Name(_unchecked: last.description),
             products: products
         )
     }
