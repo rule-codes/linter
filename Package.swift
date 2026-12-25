@@ -68,6 +68,7 @@ let package = Package(
                 .product(name: "Package Manager Model", package: "package-manager"),
                 .product(name: "URI", package: "uri"),
                 .product(name: "Process", package: "process"),
+                .product(name: "Process Current", package: "process"),
                 .product(
                     name: "Standard Library Extensions",
                     package: "standard-library-extensions"

@@ -6,6 +6,7 @@ public import Lint_Place
 internal import Lint_Reporter
 public import Package_Manager_Model
 internal import Process
+internal import Process_Current
 internal import Standard_Library_Extensions
 internal import Terminal
 
