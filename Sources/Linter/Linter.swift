@@ -1,1 +1,1 @@
-@frozen public enum Linter {}
+public enum Linter {}
